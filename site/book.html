@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a consultation | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="lawyers">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <a class="crumb" id="back" href="results.html">Back to the profile</a>
+    <h1 id="title">Book a consultation</h1>
+    <ol class="stepper" id="stepper" aria-label="Booking steps">
+      <li aria-current="step">Time and matter</li><li>Pay</li><li>Confirmed</li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="layout" id="booking">
+    <form id="form" novalidate>
+      <div id="message"></div>
+      <section class="group">
+        <h2>Pick a time</h2>
+        <div class="slot-grid" id="slots" role="group" aria-label="Available times"></div>
+      </section>
+      <section class="group">
+        <h2>Say what this is about</h2>
+        <div class="field"><label for="matter">A few lines is enough</label><textarea class="textarea" id="matter" maxlength="600" placeholder="My client's cheque for BDT 85,000 was returned on Sunday."></textarea><span class="hint">Only the person you book reads this.</span></div>
+        <div class="two-up">
+          <div class="field"><label for="name">Your name</label><input class="input" id="name" autocomplete="name"></div>
+          <div class="field"><label for="phone">Mobile number</label><input class="input" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+        </div>
+      </section>
+      <section class="group" id="pay"></section>
+    </form>
+    <aside class="aside" aria-label="Booking summary">
+      <div class="panel" id="who"></div>
+      <section class="ticket" id="slip"></section>
+    </aside>
+  </div>
+
+  <section class="group narrow" id="confirmed" hidden>
+    <span class="done-mark" aria-hidden="true">&#10003;</span>
+    <h2 tabindex="-1" id="confirmed-title">Your consultation is booked</h2>
+    <p id="confirmed-text"></p>
+    <section class="ticket" id="receipt"></section>
+    <h2>What to bring</h2>
+    <ul class="ticks">
+      <li>The paper that started this, such as a tax notice, cheque or deed, original and one copy.</li>
+      <li>Your national ID card.</li>
+      <li>Messages or receipts that show what was agreed.</li>
+    </ul>
+    <div class="actions-row">
+      <button class="btn btn-primary" type="button" id="recheck" hidden>Check again</button>
+      <a class="btn btn-secondary" href="account.html">See it in My account</a>
+      <a class="btn btn-secondary" href="services.html">See all services</a>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, params, store, esc, lawyer, avatar, badge, ticket, validate, isPhone, payment, failedMessage, signedIn } = LS;
+  const $ = id => document.getElementById(id);
+  const l = lawyer(params.get("lawyer")), b = F.band(l.band);
+  const ref = "LS-B" + (4100 + Number(l.id.slice(1)) * 7);
+  const slots = [...new Set([l.next, ...D.slots])].slice(0, 6);
+  const draft = store.get("booking", {});
+  let slot = slots.includes(params.get("slot")) ? params.get("slot") : (slots.includes(draft.slot) ? draft.slot : l.next);
+  const taken = new Set();
+
+  $("back").href = "lawyer.html?id=" + l.id;
+  $("title").textContent = "Book " + l.name;
+  $("who").innerHTML = `<div class="actions-row">${avatar(l, true)}<div><h3>${esc(l.name)}</h3><p class="small">${l.chamber}</p></div></div><div>${badge(l)}</div>`;
+  const user = signedIn() || {};
+  $("matter").value = draft.matter || "";
+  $("name").value = draft.name || user.name || "";
+  $("phone").value = draft.phone || user.phone || "";
+
+  const pay = payment($("pay"), { total: b.price, ref });
+  const rows = () => [["With", l.name], ["Time", slot], ["Length", "30 minutes"], ["Extra charges", "None"]];
+  const action = '<button class="btn btn-primary" type="submit" form="form" id="confirm"></button>';
+  ticket($("slip"), { ref, rows: rows(), total: b.price, action, note: 'Nothing is confirmed until your payment is checked. Cancel before the booked time for a full refund. <a href="how-it-works.html#refunds">Refund rules</a>' });
+
+  const draw = () => {
+    $("slots").innerHTML = slots.map(s => `<button type="button" class="pick" aria-pressed="${s === slot}"${taken.has(s) ? " disabled" : ""}>${s}</button>`).join("");
+    $("slip").querySelectorAll("dd")[1].textContent = slot || "Pick a time";
+    $("confirm").textContent = (signedIn() ? "Confirm and pay " : "Sign in and pay ") + F.bdt(b.price);
+    $("confirm").disabled = !slot;
+  };
+  const save = () => store.set("booking", { slot, matter: $("matter").value, name: $("name").value, phone: $("phone").value });
+  const show = html => { $("message").innerHTML = html; const a = $("message").querySelector(".alert"); if (a) { a.focus(); a.scrollIntoView({ block: "center" }); } };
+
+  const slotTaken = () => {
+    taken.add(slot); const gone = slot; slot = "";
+    draw();
+    show(`<div class="alert" role="alert" tabindex="-1"><strong>${gone} has just been taken</strong><p>Pick another time below. You have not been charged and your details are kept.</p></div>`);
+  };
+  const confirmed = pending => {
+    $("booking").hidden = true; $("confirmed").hidden = false;
+    [...$("stepper").children].forEach((li, i) => { li.removeAttribute("aria-current"); li.className = i < 2 ? "done" : ""; });
+    $("stepper").children[pending ? 1 : 2].setAttribute("aria-current", "step");
+    $("confirmed-title").textContent = pending ? "We are still checking your payment" : "Your consultation is booked";
+    $("confirmed-text").textContent = pending
+      ? slot + " with " + l.name + " is held while the payment is confirmed. Do not pay again. If it cannot be confirmed we release the time, and return any money that left your account."
+      : slot + " with " + l.name + ", " + l.chamber + ". A confirmation goes to your mobile.";
+    $("recheck").hidden = !pending;
+    $("confirmed").querySelector(".done-mark").hidden = !!pending;
+    $("stepper").children[1].className = pending ? "" : "done";
+    $("stepper").children[2].removeAttribute("aria-current");
+    ticket($("receipt"), { ref, rows: rows(), total: b.price, note: pending ? "Payment being checked. Keep the reference." : "Paid. Keep the reference for any question." });
+    const list = store.get("bookings", []).filter(x => x.ref !== ref);
+    store.set("bookings", [{ ref, lawyer: l.id, slot, total: b.price, pending: !!pending }, ...list]);
+    window.scrollTo(0, 0); $("confirmed-title").focus();
+  };
+
+  $("slots").addEventListener("click", e => {
+    const p = e.target.closest(".pick"); if (!p) return;
+    slot = p.textContent; $("message").innerHTML = ""; draw(); save();
+    $("slots").querySelector('[aria-pressed="true"]').focus();
+  });
+  $("form").addEventListener("input", save);
+  $("form").addEventListener("submit", e => {
+    e.preventDefault(); save();
+    if (!signedIn()) { location.href = "sign-in.html?return=" + encodeURIComponent(`book.html?lawyer=${l.id}&slot=${slot}`); return; }
+    if (!l.checked) return;
+    const okDetails = validate([
+      [$("name"), v => v.length > 1, "Enter your name."],
+      [$("phone"), isPhone, "Enter an 11-digit mobile number."]
+    ]);
+    if (!okDetails || !pay.valid()) return;
+    $("message").innerHTML = "";
+    /* The 19:00 slot goes to someone else between choosing and paying */
+    if (slot === "Today, 19:00") return slotTaken();
+    pay.submit($("confirm"), ok => ok ? confirmed(ok === "pending") : show(failedMessage(b.price)));
+  });
+
+  draw();
+  /* No booking until the number is checked */
+  if (!l.checked) {
+    $("who").querySelector("h3").outerHTML = "<h2>" + esc(l.name) + "</h2>";
+    $("form").innerHTML = `<div class="alert"><strong>Booking is not open yet</strong><p>We have not finished checking this person's number. <a href="results.html">Choose someone with the seal</a>.</p></div>`;
+    $("slip").hidden = true; $("stepper").hidden = true;
+  }
+  /* Direct links to each state */
+  if (params.get("state") === "taken") slotTaken();
+  if (params.get("state") === "failed") show(failedMessage(b.price));
+  if (params.get("state") === "confirmed") confirmed();
+  if (params.get("state") === "pending") confirmed(true);
+  $("recheck").addEventListener("click", () => confirmed(false));
+</script>
+</body>
+</html>

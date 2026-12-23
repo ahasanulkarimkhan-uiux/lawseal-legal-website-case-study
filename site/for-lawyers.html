@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For lawyers and tax professionals | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="for-lawyers">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="pro-hero">
+  <div class="wrap grid">
+    <div>
+      <h1 class="rv">Meet clients who already know your fee.</h1>
+      <p class="lead-p rv">You choose a published band. They book a time, say what the matter is and arrive knowing what to bring.</p>
+      <div class="hero-actions rv"><a class="btn" href="sign-in.html#lawyer">Create your profile</a><a class="link" href="call-back.html?topic=listing">Ask about listing</a></div>
+    </div>
+    <div class="mosaic rv" id="strip" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sec flush-top" aria-labelledby="h-get">
+  <div class="wrap">
+    <div class="get-grid">
+      <div class="mock rv" id="mock" data-on="profile" aria-hidden="true"></div>
+      <div class="rv get-col">
+        <h2 id="h-get">What you get.</h2>
+        <div class="get-list" id="get-list" role="group" aria-label="What you get">
+          <button type="button" class="get-row" data-part="profile" aria-pressed="true"><b>Your profile</b><span>Your areas, languages, office and fee band, with the seal when your number matches.</span></button>
+          <button type="button" class="get-row" data-part="requests" aria-pressed="false"><b>Requests</b><span>Booking requests with a short summary of the matter.</span></button>
+          <button type="button" class="get-row" data-part="hours" aria-pressed="false"><b>Your hours</b><span>You decide which hours you offer.</span></button>
+          <button type="button" class="get-row" data-part="rank" aria-pressed="false"><b>No ranking</b><span>No paid position above you in the list. Your profile states facts, not claims about results.</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="asks rv">
+      <h2>What it asks of you.</h2>
+      <ul>
+        <li><b>One number</b><span>Bar enrolment, practitioner registration or ICAB membership, which we can check.</span></li>
+        <li><b>One band</b><span>One fee band, applied to every client from Lawseal.</span></li>
+        <li><b>A flat fee</b><span>A listing fee agreed before your profile goes live. Lawseal takes no share of your consultation fee.</span></li>
+        <li><b>An answer</b><span>Accept or decline each request.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush-top" aria-labelledby="h-flow">
+  <div class="wrap">
+    <h2 id="h-flow" class="rv h-flow-gap">From sign-up to first booking.</h2>
+    <div class="story">
+      <div class="story-stick" aria-hidden="true">
+        <p class="stat" id="story-stat">1</p>
+        <p class="cap" id="story-cap">Send the one number we check against its register.</p>
+      </div>
+      <ol class="story-steps">
+        <li class="story-card on" data-stat="1" data-cap="Send the one number we check against its register."><h3>Send your number</h3><p>If it matches its register, your profile can be listed with the seal. If not, it stays hidden and we tell you.</p></li>
+        <li class="story-card" data-stat="2" data-cap="Choose one of three published fee bands and your hours."><h3>Choose your band and hours</h3><p id="band-text"></p></li>
+        <li class="story-card" data-stat="3" data-cap="Accept or decline each request. No paid position above you."><h3>Answer requests</h3><p>You see the matter in the client's words before you accept. Declining releases the time.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="final on-ink">
+  <div class="wrap">
+    <div><h2>Have a question about listing?</h2></div>
+    <a class="btn" href="call-back.html?topic=listing">Request a call-back</a>
+  </div>
+</section>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F } = LS;
+  document.getElementById("strip").innerHTML = D.lawyers.filter(l => l.checked).slice(0, 6).map(l => `<img src="${l.photo}" alt="" width="360" height="450" loading="lazy">`).join("");
+  document.getElementById("band-text").textContent = "The three bands are " + D.bands.map(b => F.bdt(b.price)).join(", ") + " for 30 minutes. You can change your band; bookings already made keep their price.";
+  /* The profile as it appears, with the part you pick lit */
+  const me = D.lawyers.find(l => l.kind === "advocate" && l.checked), band = F.band(me.band);
+  document.getElementById("mock").innerHTML = `
+    <div class="m-part" data-part="profile"><div class="m-head"><img src="${me.photo}" alt="" width="160" height="160"><div><p class="m-name">${me.name}</p><p class="m-sub">${me.years} years &middot; ${me.languages.join(", ")} &middot; ${me.chamber}</p></div></div>
+      <div class="m-tags">${me.areas.map(a => `<span>${F.area(a).name}</span>`).join("")}<span class="m-seal"><i aria-hidden="true"></i>${D.kinds[me.kind].checked}</span></div></div>
+    <div class="m-part" data-part="profile"><p class="m-fee"><strong>${F.bdt(band.price)}</strong><span>${band.name}, 30 minutes</span></p></div>
+    <div class="m-part" data-part="hours"><p class="m-label">Hours you offer</p><div class="m-slots"><span>Mornings, 10:00 to 12:00</span><span>Afternoons, 15:00 to 17:00</span></div></div>
+    <div class="m-part" data-part="requests"><p class="m-label">New request</p><p class="m-req">My client's cheque for BDT 85,000 was returned on Sunday.</p><div class="m-acts"><span class="m-yes">Accept</span><span>Decline</span></div></div>
+    <div class="m-part" data-part="rank"><p class="m-label">In the list</p><p class="m-req">Shown with everyone else in your area. No paid position.</p></div>`;
+  const mock = document.getElementById("mock");
+  const setPart = p => { mock.dataset.on = p; document.querySelectorAll(".get-row").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.part === p))); };
+  document.getElementById("get-list").addEventListener("click", e => { const b = e.target.closest(".get-row"); if (b) setPart(b.dataset.part); });
+  document.getElementById("get-list").addEventListener("mouseover", e => { const b = e.target.closest(".get-row"); if (b) setPart(b.dataset.part); });
+  document.getElementById("get-list").addEventListener("focusin", e => { const b = e.target.closest(".get-row"); if (b) setPart(b.dataset.part); });
+  setPart("profile");
+  window.rvObserve(document.querySelectorAll(".rv"));
+
+  /* The big figure follows the card in view */
+  const cards = [...document.querySelectorAll(".story-card")];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-width: 961px)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      cards.forEach(c => c.classList.toggle("on", c === en.target));
+      document.getElementById("story-stat").textContent = en.target.dataset.stat;
+      document.getElementById("story-cap").textContent = en.target.dataset.cap;
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    document.querySelector(".story").classList.add("is-live");
+    cards.forEach(c => io.observe(c));
+  } else cards.forEach(c => c.classList.add("on"));
+</script>
+</body>
+</html>

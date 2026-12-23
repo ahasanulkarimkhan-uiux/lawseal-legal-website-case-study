@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="account">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <h1 id="title">My account</h1>
+    <p>Your bookings, your services and the dates that matter.</p>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="empty-state" id="empty" hidden>
+    <h2>Nothing here yet.</h2>
+    <p>A booking or a service appears here after you pay for it.</p>
+    <div class="actions-row"><a class="btn btn-primary" href="results.html">Find a lawyer</a><a class="btn btn-secondary" href="services.html">See all services</a></div>
+  </div>
+
+  <div class="bento mb-32" id="stats" hidden></div>
+  <div class="layout" id="content">
+    <div>
+      <section class="group"><h2>Consultations</h2><ul class="rows-list" id="bookings"></ul></section>
+      <section class="group"><h2>Services</h2><ul class="rows-list" id="orders"></ul></section>
+    </div>
+    <aside class="aside" aria-label="Reminders">
+      <div class="panel">
+        <h2>Date to watch</h2>
+        <p><strong>Cheque dishonour notice sent</strong></p>
+        <p class="small">The law gives a limited period for the next step if the money is not paid. We message your mobile before it ends. Confirm the exact date with a lawyer.</p>
+        <a class="btn btn-secondary" href="results.html?area=contract">Ask a contract lawyer</a>
+      </div>
+      <button class="btn btn-quiet" type="button" id="signout">Sign out</button>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { F, params, store, esc, lawyer, service, signedIn } = LS;
+  const $ = id => document.getElementById(id);
+  const user = signedIn();
+  if (user && user.name) $("title").textContent = user.name;
+  const bookings = store.get("bookings", [{ ref: "LS-B4121", lawyer: "l3", slot: "Tomorrow, 10:00", total: 800 }]);
+  const orders = store.get("orders", [{ ref: "LS-D2388", doc: "trade-licence", total: 3000, status: "feechange" }, { ref: "LS-D2443", doc: "mutation", total: 1000, status: "quote" }, { ref: "LS-D2355", doc: "tax-return", total: 3500, status: "approve" }, { ref: "LS-D2300", doc: "cheque", total: 1500, status: "delivered" }, { ref: "LS-D2311", doc: "affidavit", total: 700, status: "waiting" }]);
+  const empty = params.get("state") === "empty" || (!bookings.length && !orders.length);
+  $("empty").hidden = !empty; $("content").hidden = empty;
+
+  $("bookings").innerHTML = bookings.length ? bookings.map(b => {
+    const l = lawyer(b.lawyer);
+    return `<li><div><h3>${esc(l.name)}</h3><p class="small">${esc(b.slot)} · ${l.chamber} · ${F.bdt(b.total)} ${b.pending ? "being checked" : "paid"} · <span class="mono">${esc(b.ref)}</span></p></div>
+      <div class="actions-row"><a class="btn btn-secondary" href="lawyer.html?id=${l.id}">View profile</a><a class="btn btn-quiet" href="call-back.html?topic=cancel&ref=${encodeURIComponent(b.ref)}">Cancel booking</a></div></li>`;
+  }).join("") : '<li><p>No consultations yet. <a href="results.html">Find a lawyer</a>.</p></li>';
+
+  const label = { pending: "Payment being checked", waiting: "With the expert", correction: "Needs your answer", approve: "Needs your approval", delivered: "Ready to download", feechange: "Fee change waiting for you", quote: "Written quote ready", reviewing: "Papers being reviewed", declined: "Stopped after the quote", cancelled: "Cancelled, refund on its way" };
+  $("orders").innerHTML = orders.length ? orders.map(o => {
+    const d = service(o.doc);
+    return `<li><div><h3>${d.name}</h3><p class="small">${label[o.status]} · ${F.bdt(o.total)}${o.status === "pending" ? "" : " paid"} · <span class="mono">${esc(o.ref)}</span></p></div>
+      <div class="actions-row"><a class="btn btn-primary" href="status.html?doc=${d.id}&state=${o.status}">${o.status === "delivered" ? "Download" : o.status === "approve" ? "Read and approve" : o.status === "feechange" || o.status === "quote" ? "Read and decide" : "Track"}</a><a class="btn btn-secondary" href="order.html?doc=${d.id}">Order again</a></div></li>`;
+  }).join("") : '<li><p>No services yet. <a href="services.html">See all services</a>.</p></li>';
+
+  if (!empty) {
+    const next = bookings[0], action = orders.filter(o => ["approve", "correction", "feechange", "quote"].includes(o.status)).length, ready = orders.filter(o => o.status === "delivered").length;
+    $("stats").hidden = false;
+    $("stats").innerHTML = `<div class="tile ink third"><h2>Next consultation</h2><p class="stat stat-sm">${next ? esc(next.slot) : "None booked"}</p><p class="small muted-on-ink">${next ? esc(lawyer(next.lawyer).name) : "Find a lawyer when you need one"}</p></div>
+      <div class="tile third"><h2>Needs you</h2><p class="stat">${action}</p><p class="small">Services waiting for your answer, approval or decision on a fee</p></div>
+      <div class="tile third"><h2>Ready</h2><p class="stat">${ready}</p><p class="small">Files you can download now</p></div>`;
+  }
+  $("signout").addEventListener("click", () => { store.set("user", null); location.href = "index.html"; });
+</script>
+</body>
+</html>

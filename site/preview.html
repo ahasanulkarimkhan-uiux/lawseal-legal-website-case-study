@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview and pay | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="documents">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <a class="crumb" id="back" href="order.html">Edit my answers</a>
+    <h1 id="title">Read the draft, then pay.</h1>
+    <ol class="stepper" id="steps" aria-label="Order steps"></ol>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="layout">
+    <div class="group">
+      <div id="message"></div>
+      <article class="sheet" id="sheet" aria-label="Draft preview"></article>
+      <section class="panel">
+        <h2 id="checks-title">What the reviewing lawyer checks</h2>
+        <ul class="ticks" id="checks">
+          <li>Names, dates and amounts agree with each other.</li>
+          <li>The wording suits the purpose you chose.</li>
+          <li>Nothing required for this kind of document is missing.</li>
+        </ul>
+        <p class="small" id="checks-note">The lawyer does not advise on whether you should send it. <a href="results.html">Book a consultation</a> for that.</p>
+      </section>
+      <form id="form" novalidate class="group"><section class="panel" id="pay"></section></form>
+    </div>
+    <aside class="aside" aria-label="Order summary">
+      <section class="ticket" id="slip"></section>
+      <a class="btn btn-secondary" id="edit" href="order.html">Edit my answers</a>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="forms.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, params, store, esc, service, option, price, isReview, priceRule, orderRef, extra, days, ticket, payment, failedMessage, signedIn } = LS;
+  const $ = id => document.getElementById(id);
+  const d = service(params.get("doc") || store.get("order", {}).doc), f = LAWSEAL_FORMS[d.id];
+  const ref = orderRef(d), draft = d.type === "draft";
+  let a = store.get("answers." + d.id, null);
+  /* Opened directly: show a filled example so the page still reads */
+  if (!a || !a.name) a = LAWSEAL_EXAMPLE;
+  const total = price(d, a);
+
+  const edit = "order.html?doc=" + d.id;
+  $("back").href = edit; $("edit").href = edit;
+  $("steps").innerHTML = (draft ? ["Your answers", "Preview and pay", "Lawyer review", "Download"] : ["Your details", "Check and pay", "Expert works", "You approve", "Done"])
+    .map((s, i) => `<li${i === 0 ? ' class="done"' : i === 1 ? ' aria-current="step"' : ""}>${s}</li>`).join("");
+
+  if (draft) {
+    $("sheet").innerHTML = `<p class="draft">${ref} · Draft, not yet reviewed</p><h2>${esc(d.name)}</h2>${f.body(a, a.name).map(p => `<p>${esc(p)}</p>`).join("")}<p class="mt-32">Signature: ____________________</p>`;
+  } else {
+    $("title").textContent = "Check your details, then pay.";
+    $("sheet").setAttribute("aria-label", "Your request");
+    const value = x => x.options ? option(d, a).name : a[x.id] || (x.type === "file" ? "To be sent later" : "Not given");
+    $("sheet").innerHTML = `<p class="draft">${ref} · Your request</p><h2>${esc(d.name)}</h2><dl class="approve-list"><div><dt>Name</dt><dd>${esc(a.name)}</dd></div>${f.fields.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(value(x))}</dd></div>`).join("")}</dl>`;
+    $("checks-title").textContent = "What happens after you pay";
+    $("checks").innerHTML = ["A checked expert reads your details and asks for any missing paper.", "The work is prepared and shown to you.", "You approve it. Only then is anything sent or filed.", "You receive the file or receipt in your account."].map(t => `<li>${t}</li>`).join("");
+    $("checks-note").textContent = D.copy.secrets;
+  }
+
+  if (f.warn) $("message").insertAdjacentHTML("beforebegin", `<p class="alert">${esc(f.warn)}</p>`);
+
+  const pay = payment($("pay"), { total, ref });
+  ticket($("slip"), {
+    ref, total,
+    rows: [["Service", d.name], ...(d.options ? [[isReview(d, a) ? "Route" : "Your choice", option(d, a).name]] : []), ["For", a.name], ["Done by", d.by], isReview(d, a) ? ["You pay now", "The review fee. A written quote follows within " + LS.R.quoteHours + " hours"] : [draft ? "Ready in" : "Our work takes", days(d.options && option(d, a).days || d.days)], ["Paid separately", extra(d)]],
+    action: `<button class="btn btn-primary" type="submit" form="form" id="confirm">${signedIn() ? "Pay" : "Sign in and pay"} ${LS.F.bdt(total)}</button>`,
+    note: esc(isReview(d, a) && d.pricing !== "review" ? "You pay the review fee now and decide on the written quote later. If you go ahead, the review fee comes off it." : priceRule(d)) + ' Cancel before the work starts for a full refund. <a href="how-it-works.html#refunds">Refund rules</a>'
+  });
+
+  const failed = () => { $("message").innerHTML = failedMessage(total); const x = $("message").firstElementChild; x.focus(); x.scrollIntoView({ block: "center" }); };
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!signedIn()) { location.href = "sign-in.html?return=" + encodeURIComponent("preview.html?doc=" + d.id); return; }
+    if (!pay.valid()) return;
+    $("message").innerHTML = "";
+    pay.submit($("confirm"), ok => {
+      if (!ok) return failed();
+      const orders = store.get("orders", []).filter(o => o.ref !== ref);
+      const status = ok === "pending" ? "pending" : isReview(d, a) ? "reviewing" : "waiting";
+      store.set("orders", [{ ref, doc: d.id, total, status }, ...orders]);
+      location.href = "status.html?doc=" + d.id + "&state=" + status;
+    });
+  });
+  if (params.get("state") === "failed") failed();
+</script>
+</body>
+</html>

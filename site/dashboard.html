@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional dashboard | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="for-lawyers">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <div class="profile-head" id="head"></div>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="bento mb-32" id="stats"></div>
+  <div class="layout">
+    <section class="group" aria-labelledby="req-title">
+      <div class="result-bar"><h2 id="req-title">Booking requests</h2><p id="req-count" role="status"></p></div>
+      <div class="stack-list" id="requests"></div>
+      <div class="empty-state" id="none" hidden>
+        <h3>No requests waiting.</h3>
+        <p>Offering more hours makes it easier for clients to find a time.</p>
+      </div>
+    </section>
+
+    <aside class="aside" aria-label="Your settings">
+      <form class="panel" id="band-form">
+        <fieldset class="checks" id="bands"><legend>Your fee band, 30 minutes</legend></fieldset>
+        <p class="small">Bookings already made keep their price.</p>
+      </form>
+      <form class="panel" id="hours-form">
+        <fieldset class="checks" id="hours"><legend>Hours you offer</legend></fieldset>
+      </form>
+      <button class="btn btn-primary" type="button" id="save">Save changes</button>
+      <p class="small" id="saved" role="status"></p>
+      <div class="panel">
+        <h3>Profile</h3>
+        <div class="meter" role="img" aria-label="4 of 5 profile parts complete"><i style="width:80%"></i></div>
+        <p class="small">4 of 5 parts done. Add the address of your chamber so clients can find it.</p>
+        <a class="link" href="lawyer.html?id=l3">See your public profile</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, params, esc, lawyer, avatar, badge } = LS;
+  const $ = id => document.getElementById(id);
+  const me = lawyer("l3");
+  $("head").innerHTML = `${avatar(me, true)}<div><h1>${me.name}</h1><p>${me.chamber}</p><div class="lawyer-first-line">${badge(me)}<span class="mono">${me.enrolment}</span></div></div>`;
+
+  const requests = params.get("state") === "empty" ? [] : [
+    { id: 1, who: "Sadia K.", slot: "Tomorrow, 10:00", area: "Contract and business", matter: "A client's cheque for BDT 85,000 was returned. I have sent a notice and the client wants to settle. I want to know what to put in writing.", bring: "Returned cheque, bank slip, the notice" },
+    { id: 2, who: "Jahid H.", slot: "Tomorrow, 16:00", area: "Employment and labour", matter: "I left my job in October and two months of salary have not been paid.", bring: "Appointment letter, salary statements" },
+    { id: 3, who: "Rumana S.", slot: "In 2 days, 15:00", area: "Contract and business", matter: "My business partner wants to leave and we never wrote down the terms.", bring: "Messages about shares and costs" }
+  ];
+  let left = requests.length;
+  let count = () => { $("req-count").textContent = left + " waiting"; $("none").hidden = left > 0; };
+
+  $("requests").innerHTML = requests.map(r => `<article class="request" data-id="${r.id}">
+    <header><h3>${r.who}</h3><span class="mono">${r.slot}</span></header>
+    <p class="small">${r.area}</p>
+    <p>${esc(r.matter)}</p>
+    <p class="small"><strong>Will bring:</strong> ${esc(r.bring)}</p>
+    <div class="actions"><button class="btn btn-primary" type="button" data-do="accept" aria-label="Accept ${r.who}">Accept</button><button class="btn btn-secondary" type="button" data-do="decline" aria-label="Decline ${r.who}">Decline</button></div>
+  </article>`).join("");
+
+  $("requests").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-do]"); if (!btn) return;
+    const card = btn.closest(".request"), box = card.querySelector(".actions");
+    if (btn.dataset.do === "undo") {
+      left++; box.innerHTML = box.dataset.was; count(); box.querySelector("button").focus(); return;
+    }
+    box.dataset.was = box.innerHTML; left--;
+    box.innerHTML = `<strong role="status">${btn.dataset.do === "accept" ? "Accepted. The client gets a confirmation." : "Declined. The time is open again."}</strong><button class="btn btn-quiet" type="button" data-do="undo">Undo</button>`;
+    box.querySelector("button").focus(); count();
+  });
+
+  $("bands").insertAdjacentHTML("beforeend", D.bands.map(b => `<label class="check"><input type="radio" name="band" value="${b.id}"${b.id === me.band ? " checked" : ""}> ${b.name}, ${F.bdt(b.price)}</label>`).join(""));
+  $("hours").insertAdjacentHTML("beforeend", [["Mornings, 10:00 to 12:00", true], ["Afternoons, 15:00 to 17:00", true], ["Evenings, 17:00 to 20:00", false], ["Saturdays", false]].map(h => `<label class="check"><input type="checkbox" name="hours"${h[1] ? " checked" : ""}> ${h[0]}</label>`).join(""));
+  $("save").addEventListener("click", () => {
+    const any = document.querySelector('input[name="hours"]:checked');
+    const band = F.band(document.querySelector('input[name="band"]:checked').value);
+    $("saved").textContent = any ? "Saved. New bookings are " + F.bdt(band.price) + "." : "Saved. You are offering no hours, so clients cannot book you.";
+  });
+  [$("band-form"), $("hours-form")].forEach(f => f.addEventListener("change", () => { $("saved").textContent = "Not saved yet."; }));
+  count();
+  const b = F.band(me.band);
+  const stats = () => { $("stats").innerHTML = `<div class="tile ink third"><h2>Waiting for you</h2><p class="stat">${left}</p><p class="small muted-on-ink">Booking requests to accept or decline</p></div>
+    <div class="tile third"><h2>Your fee band</h2><p class="stat">${F.bdt(b.price)}</p><p class="small">${b.name}, 30 minutes. Lawseal takes no share.</p></div>
+    <div class="tile third"><h2>Profile</h2><p class="stat">4 of 5</p><p class="small">Add your chamber address to finish.</p></div>`; };
+  stats();
+  const _count = count; count = () => { _count(); stats(); };
+</script>
+</body>
+</html>

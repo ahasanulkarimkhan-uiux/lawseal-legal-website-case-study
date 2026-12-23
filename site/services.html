@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All services with fee and days | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="services">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="rv">Every service, with its fee and days.</h1>
+    <p class="lead-p rv">Tax, business, property, family and documents. You pay only after reading the total.</p>
+  </div>
+</section>
+
+<nav class="gnav" aria-label="Service groups"><div class="wrap"><div class="pill-row" id="tabs"></div></div></nav>
+
+<div id="groups"></div>
+
+<section class="wrap">
+  <div class="talk-strip">
+    <div><h2>Not sure which one you need?</h2><p>Leave a number and we call you. The call is not advice.</p></div>
+    <a class="btn" href="call-back.html">Request a call-back</a>
+  </div>
+  <p class="fine-note" id="advice"></p>
+</section>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="forms.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, R, days, esc, store, priceLabel, priceRule, courtFee, lc, paidAtCost } = LS;
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const svc = id => D.services.find(s => s.id === id);
+  const inGroup = g => D.services.filter(s => s.group === g);
+  const from = priceLabel;
+  const rule = s => `<p class="price-rule">${priceRule(s)}</p>`;
+  const low = n => /^(VAT|e-TIN)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1);
+  const helpArea = { tax: "tax", business: "contract", property: "land", family: "family", documents: "contract" };
+  const pics = { tax: "s-tax", business: "s-business", property: "s-property", family: "s-family", documents: "s-documents" };
+  const alts = { tax: "A laptop, calculator and tax papers on an oak desk", business: "A shop owner in a charcoal blazer at the door of his shop", property: "A couple holding a house key above property papers", family: "A mother and daughter reading a document together", documents: "A woman in a beige blazer signing an agreement" };
+  $("advice").textContent = D.copy.notAdvice + " " + D.copy.secrets;
+
+  $("tabs").innerHTML = D.groups.map(g => `<a class="tpill" href="#${g.id}" data-tab="${g.id}">${g.name}<small>${inGroup(g.id).length}</small></a>`).join("");
+
+  const ready = s => { const f = LAWSEAL_FORMS[s.id]; return `<details class="ready"><summary>What to have ready</summary><p>${f.need.replace(/\.$/, "")}.${paidAtCost(s)}</p></details>`; };
+  const row = (s, cls) => `<article class="srow ${cls || ""}" id="${s.id}"><div><h3>${s.name}</h3><p class="why">${s.purpose}</p>${rule(s)}${ready(s)}</div><div class="buy-col"><span class="p">${from(s)}</span><span class="d">${s.type === "draft" ? "Ready in " : "About "}${days(s.days)}</span><a class="btn btn-sm" href="order.html?doc=${s.id}" aria-label="Start ${esc(s.name)}">Start</a></div></article>`;
+
+  const picks = {};
+  const body = {
+    tax() {
+      const t = svc("tax-return");
+      picks["tax-return"] = () => tier(0);
+      return `<div class="choices mt-0" role="radiogroup" aria-label="Income tax return: what is your income?" id="tiers">${t.options.map((o, i) => `<label class="choice"><input type="radio" name="tier" value="${o.id}"${i === 0 ? " checked" : ""}><span>${o.name}<b>${F.bdt(o.price)}</b></span></label>`).join("")}</div>
+        <article class="srow ink mt-12" id="tax-return"><div><h3>Income tax return</h3><p class="why">${t.purpose}</p>${rule(t)}${ready(t)}</div><div class="buy-col"><span class="p" id="tier-price">${F.bdt(t.options[0].price)}</span><span class="d">About ${days(t.days)}</span><a class="btn btn-sm" id="tier-go" aria-label="Start Income tax return" href="order.html?doc=tax-return&income=${t.options[0].id}">Start</a></div></article>
+        <div class="stack mt-12">${inGroup("tax").filter(s => s.id !== "tax-return").map(s => row(s)).join("")}</div>
+        <ol class="run-list" aria-label="How a return runs"><li><span><b>Send papers</b>e-TIN, salary and bank papers</span></li><li><span><b>See the fee</b>One total, in writing</span></li><li><span><b>Expert prepares</b>A checked tax practitioner</span></li><li><span><b>You approve</b>Nothing is filed before this</span></li><li><span><b>Filed</b>You get the acknowledgement receipt</span></li></ol>`;
+    },
+    business() {
+      const list = inGroup("business");
+      return `<div class="choices mt-0" id="cfg">${list.map(s => `<label class="choice rich"><input type="checkbox" data-cfg="${s.id}"><span><span><h3>${s.name}</h3><small>${s.purpose}</small></span><b>${from(s)}<em>${s.pricing === "review" ? "Quote in " + R.quoteHours + " hours" : (s.pricing === "tiered" ? "From " : "") + days(s.days)}</em></b></span></label>`).join("")}</div>
+        <aside class="plan mt-12" id="plan" aria-label="Your plan" aria-live="polite"></aside>`;
+    },
+    property() {
+      return `<div class="stack">${inGroup("property").map(s => row(s)).join("")}</div>`;
+    },
+    family() {
+      const list = inGroup("family");
+      const asks = { succession: "A relative passed away and I must claim money or shares", inheritance: "We need to know who receives what share" };
+      return `<div class="choices mt-0" role="radiogroup" aria-label="What is the situation?" id="sits">${list.map((s, i) => `<label class="choice"><input type="radio" name="sit" value="${s.id}"${i === 0 ? " checked" : ""}><span>${asks[s.id]}</span></label>`).join("")}</div><div id="sit-out" class="mt-12" aria-live="polite"></div>`;
+    },
+    documents() {
+      const list = inGroup("documents");
+      return `<div class="pill-row" id="paper-tabs">${list.map((s, i) => `<button class="tpill" type="button" data-paper="${s.id}" aria-pressed="${i === 0}">${s.name}<small>${F.bdt(s.price)}</small></button>`).join("")}</div><article class="paper sheet-wrap" id="paper" aria-live="polite"></article>`;
+    }
+  };
+  const helpers = g => {
+    const list = D.lawyers.filter(l => l.checked && l.areas.includes(helpArea[g.id]));
+    const shown = list.slice(0, 3);
+    if (!shown.length) return "";
+    return `<div class="helpers"><div class="faces" aria-hidden="true">${shown.map(l => `<img src="${l.photo}" alt="" width="80" height="80" loading="lazy">`).join("")}</div><p>${shown.map(l => `<a href="lawyer.html?id=${l.id}">${esc(l.name)}</a>`).join(", ")}${list.length > 3 ? " and " + (list.length - 3) + " more" : ""} can talk it through. <a href="results.html?area=${helpArea[g.id]}">See who helps</a></p></div>`;
+  };
+  $("groups").innerHTML = D.groups.map(g => `<section class="gsec" id="${g.id}" aria-labelledby="h-${g.id}"><div class="wrap group-grid">
+      <div class="group-side rv"><figure><img src="images/gen/${pics[g.id]}.jpg" alt="${alts[g.id]}" width="1200" height="1500" loading="lazy"></figure><h2 id="h-${g.id}">${g.name}</h2><p>${g.intro}</p>${helpers(g)}</div>
+      <div class="group-main rv">${body[g.id]()}</div></div></section>`).join("");
+  window.rvObserve(document.querySelectorAll(".rv"));
+
+  /* Tax tiers */
+  const tier = i => {
+    const t = svc("tax-return"), o = t.options[i];
+    document.querySelectorAll('#tiers input')[i].checked = true;
+    $("tier-price").textContent = F.bdt(o.price);
+    $("tier-go").href = "order.html?doc=tax-return&income=" + o.id;
+  };
+  $("tiers").addEventListener("change", () => tier([...document.querySelectorAll("#tiers input")].findIndex(i => i.checked)));
+
+  /* Business plan, kept for the session */
+  const plan = () => {
+    const chosen = [...document.querySelectorAll("[data-cfg]:checked")].map(i => svc(i.dataset.cfg));
+    store.set("plan", chosen.map(s => s.id));
+    const el = $("plan");
+    if (!chosen.length) { el.innerHTML = `<h3>Your plan</h3><p class="none">Tick what you need. We add up our fees and the days so you can plan. Each service is ordered and paid on its own, and your ticks stay here while you do.</p>`; return; }
+    const total = chosen.reduce((a, s) => a + s.price, 0), longest = Math.max(...chosen.map(s => s.days));
+    const gov = [...new Set(chosen.map(s => s.gov).filter(Boolean))];
+    el.innerHTML = `<h3>Your plan</h3><ul>${chosen.map(s => `<li><span>${s.name}</span><span>${from(s)}</span></li>`).join("")}</ul>
+      <p class="sum"><span>Our fees, from</span><span>${F.bdt(total)}</span></p>
+      <p class="fine">Starting fees. The tier you choose on each order sets the exact fee${chosen.some(s => s.pricing === "review") ? ", and a quoted service is counted at its usual starting fee" : ""}. Longest job: ${days(longest)}.</p>
+      ${gov.length ? `<p class="fine">Paid separately, at cost:</p><ul class="fine-list">${chosen.filter(s => s.gov).map(s => `<li>${s.name}: ${lc(s.gov)}.</li>`).join("")}</ul>` : ""}
+      <div class="go">${chosen.map(s => `<a class="btn btn-sm" href="order.html?doc=${s.id}">Start ${low(s.name)}</a>`).join("")}</div>`;
+  };
+  store.get("plan", []).forEach(id => { const i = document.querySelector(`[data-cfg="${id}"]`); if (i) i.checked = true; });
+  $("cfg").addEventListener("change", plan); plan();
+  picks["trade-licence"] = picks["company"] = picks["vat"] = picks["trademark"] = id => { const i = document.querySelector(`[data-cfg="${id}"]`); if (i) i.checked = true; plan(); };
+
+  /* Family: choose the situation, see the service */
+  const showSit = id => {
+    const s = svc(id);
+    $("sit-out").innerHTML = row(s, "ink") + (id === "succession" ? fee() : "");
+    if (id === "succession") $("claim").addEventListener("input", drawFee);
+    document.querySelector(`#sits input[value="${id}"]`).checked = true;
+  };
+  /* Court fee calculator: the one government cost that depends on a number the family knows */
+  const fee = () => `<div class="calc mt-12"><div class="field"><label for="claim">Money or shares to claim, in BDT</label><input class="input" id="claim" inputmode="numeric" placeholder="For example 500000" aria-describedby="claim-out"></div><p class="calc-out" id="claim-out" aria-live="polite">Type an amount to see the court fee.</p><p class="small">The court fee goes to the court, not to Lawseal. None up to BDT 20,000, 1% up to BDT 1 lakh, 2% above it. It is usually paid from the money left.</p></div>`;
+  const drawFee = () => {
+    const raw = $("claim").value.replace(/[,\s]/g, ""), out = $("claim-out");
+    if (!raw) { out.textContent = "Type an amount to see the court fee."; return; }
+    if (!/^\d+$/.test(raw)) { out.textContent = "Use digits only, for example 500000."; return; }
+    const n = Number(raw), c = courtFee(n);
+    out.innerHTML = c ? `Court fee on ${F.bdt(n)}: <strong>${F.bdt(c)}</strong>` : `No court fee on ${F.bdt(n)}.`;
+  };
+  inGroup("family").forEach(s => { picks[s.id] = () => showSit(s.id); });
+  showSit(inGroup("family")[0].id);
+  $("sits").addEventListener("change", e => showSit(e.target.value));
+
+  /* Documents: the paper itself with its seal */
+  const lines = {
+    cheque: ["To: <span class='blank'></span>", "Your cheque no. <span class='blank'></span> dated <span class='blank'></span> for BDT <span class='blank'></span> was returned unpaid by the bank.", "You are asked to pay the amount within the days stated below."],
+    affidavit: ["I, <span class='blank'></span>, son or daughter of <span class='blank'></span>, state on oath:", "That the facts below are true to the best of my knowledge. <span class='blank' style='min-width:160px'></span>"],
+    poa: ["I, <span class='blank'></span>, appoint <span class='blank'></span> to act for me in the matter of <span class='blank'></span>.", "This authority covers only what is written here and ends on <span class='blank'></span>."],
+    notice: ["To: <span class='blank'></span>", "This notice is sent about <span class='blank'></span>. You are asked to act by <span class='blank'></span>."],
+    agreement: ["This agreement is made on <span class='blank'></span> between <span class='blank'></span> and <span class='blank'></span>.", "The parties agree to the terms set out in the numbered clauses that follow."]
+  };
+  const showPaper = id => {
+    const s = svc(id), p = $("paper");
+    p.innerHTML = `<div class="head"><b><span class="brand-mark" aria-hidden="true"></span>Lawseal</b><span>Draft, checked by a lawyer</span></div>
+      <div class="page"><h3>${s.name}</h3>${lines[id].map(l => `<p>${l}</p>`).join("")}<div class="sign"><div><i></i><small>Signature</small></div><span class="stamp" aria-hidden="true">Lawyer<br>checked</span></div></div>
+      <p class="price-rule paper-rule">${priceRule(s)}${paidAtCost(s)}</p>
+      <div class="foot"><span><strong>${F.bdt(s.price)}</strong> &middot; ready in ${days(s.days)}</span><a class="btn btn-sm" href="order.html?doc=${id}">Start ${low(s.name)}</a></div>`;
+    document.querySelectorAll("[data-paper]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.paper === id)));
+    if (!reduce) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); }
+  };
+  inGroup("documents").forEach(s => { picks[s.id] = () => showPaper(s.id); });
+  showPaper(inGroup("documents")[0].id);
+  $("paper-tabs").addEventListener("click", e => { const b = e.target.closest("[data-paper]"); if (b) showPaper(b.dataset.paper); });
+
+  /* Scrollspy for the sticky group links */
+  const tabs = [...document.querySelectorAll("[data-tab]")], blocks = D.groups.map(g => $(g.id));
+  let tick = false;
+  const spy = () => {
+    tick = false;
+    let cur = "";
+    blocks.forEach(b => { if (b.getBoundingClientRect().top <= 200) cur = b.id; });
+    tabs.forEach(t => t.setAttribute("aria-current", String(t.dataset.tab === cur)));
+  };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+  if (location.hash && svc(location.hash.slice(1))) { const id = location.hash.slice(1); if (picks[id]) picks[id](id); setTimeout(() => $(svc(id).group).scrollIntoView(), 50); }
+</script>
+</body>
+</html>

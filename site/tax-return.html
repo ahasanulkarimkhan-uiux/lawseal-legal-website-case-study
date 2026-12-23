@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income tax return | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="services">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="svc-hero">
+  <div class="wrap grid">
+    <div class="rv">
+      <h1>Income tax return.</h1>
+      <p class="lead">Send your papers. A checked tax expert prepares the return, you approve it, then it is submitted.</p>
+    </div>
+    <div class="buy rv">
+      <h2>What is your income?</h2>
+      <div class="choices" id="choices" role="radiogroup" aria-label="Kind of income"></div>
+      <div class="total"><strong id="total"></strong><span id="meta"></span></div>
+      <a class="btn" id="go" href="order.html?doc=tax-return">Start my return</a>
+      <p class="fine">You choose the fee from your kind of income. If your papers show another kind, we ask before the fee changes, and you can cancel for a full refund. We never ask for your password or OTP.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec flush-top">
+  <div class="wrap">
+    <h2 class="rv wide">Five steps, and you approve before anything is filed.</h2>
+    <ol class="run">
+      <li class="rv"><p class="n">1</p><h3>Send papers</h3><p>Photos of your income papers are enough.</p></li>
+      <li class="rv"><p class="n">2</p><h3>See the price</h3><p>One total, in writing.</p></li>
+      <li class="rv"><p class="n">3</p><h3>Expert prepares</h3><p>A tax practitioner or chartered accountant.</p></li>
+      <li class="rv"><p class="n">4</p><h3>You approve</h3><p>Corrections are free.</p></li>
+      <li class="rv"><p class="n">5</p><h3>We submit</h3><p>You get the receipt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec flush-top">
+  <div class="wrap recv">
+    <div>
+      <h2 class="rv">What you receive.</h2>
+      <ul class="rv">
+        <li>What you declared, as you approved it.</li>
+        <li>The acknowledgement receipt, attached.</li>
+        <li>The name and registration number of who prepared it.</li>
+      </ul>
+    </div>
+    <figure class="rv"><img src="images/gen/still-life.jpg" alt="An oak desk with a stamped paper, an ink pad and a ribboned folder" width="1400" height="1045" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec flush-top">
+  <div class="wrap">
+    <h2 class="rv">Before you start.</h2>
+    <div class="more rv">
+      <details><summary>What to have ready</summary><div class="body"><p>Salary certificate or payslips, bank statements, your e-TIN, and receipts for any tax already paid.</p></div></details>
+      <details><summary>What is paid separately</summary><div class="body"><p>Any tax you owe goes to the tax office, not to Lawseal. You see the amount in the return before you approve it. Our fee is the total shown above.</p></div></details>
+      <details><summary>What can change the price</summary><div class="body"><p>Only your kind of income. If your papers show rent, interest or business income you did not choose, we show you why, the new fee and the difference. Nothing changes unless you agree, and you can cancel for a full refund of our fee.</p></div></details>
+      <details><summary>If something goes wrong</summary><div class="body"><p>Cancel before work starts for a full refund. After it starts, corrections are free. If we cannot do the work, you get a full refund with the reason in writing.</p></div></details>
+    </div>
+    <div class="others rv"><span class="muted">Other work:</span><a class="link" href="services.html#business">Licence and company</a><a class="link" href="services.html#property">Land and deeds</a><a class="link" href="services.html#family">Inheritance</a><a class="link" href="services.html#documents">Notices</a></div>
+  </div>
+</section>
+
+<section class="final on-ink">
+  <div class="wrap">
+    <h2>Ready when you are.</h2>
+    <a class="btn" id="go2" href="order.html?doc=tax-return">Start my return</a>
+  </div>
+</section>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  const D = window.LAWSEAL, F = D.format;
+  const t = D.services.find(s => s.id === "tax-return");
+  const box = document.getElementById("choices");
+  box.innerHTML = t.options.map((o, i) => `<label class="choice"><input type="radio" name="inc" value="${o.id}"${i === 0 ? " checked" : ""}><span>${o.name}<b>${F.bdt(o.price)}</b></span></label>`).join("");
+  const draw = () => {
+    const o = t.options.find(x => x.id === box.querySelector("input:checked").value);
+    document.getElementById("total").textContent = F.bdt(o.price);
+    document.getElementById("meta").textContent = "Ready in " + t.days + " days";
+    const href = "order.html?doc=tax-return&income=" + o.id;
+    document.getElementById("go").href = href; document.getElementById("go2").href = href;
+  };
+  box.addEventListener("change", draw);
+  draw();
+</script>
+</body>
+</html>

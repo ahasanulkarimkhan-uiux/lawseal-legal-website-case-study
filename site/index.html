@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawseal | Tax, business and legal work with the price shown first</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="home">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="rv">Legal and tax work, with the price shown first.</h1>
+      <p class="rv">We file your return, handle your papers and book you a checked lawyer in Dhaka.</p>
+      <div class="hero-actions rv">
+        <a class="btn" href="services.html">Start a service</a>
+        <a class="link" href="#services">See all services</a>
+      </div>
+    </div>
+    <div class="hero-img rv">
+      <img src="images/gen/hero-chamber.jpg" alt="Two advocates reviewing a document at a light oak table in a bright Dhaka law office" width="1800" height="2234">
+      <p class="quote"><b>Income tax return</b><span><i aria-hidden="true"></i>BDT 2,000 · ready in 4 days</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Five kinds of work, one clear price each.</h2><a class="btn btn-secondary" href="services.html">See all services <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="track" id="track">
+    <div class="pin">
+      <div class="wrap">
+        <h2>From your message to the receipt.</h2>
+        <ol class="prog" id="prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="steps" id="steps">
+          <article class="step" data-i="0">
+            <div class="step-text"><p class="n">1<small>of 5</small></p><h3>You tell us what happened.</h3><p>Write it in your own words. We choose the service and list the papers we need.</p></div>
+            <figure><img src="images/gen/m1.jpg" alt="A woman in a cream sweater reading a paper beside her laptop in a modern apartment at dusk" width="1800" height="1200" loading="lazy"><p class="proof"><b>Received</b><span lang="bn">পেয়েছি। এই কাগজগুলো লাগবে।</span></p></figure>
+          </article>
+          <article class="step" data-i="1">
+            <div class="step-text"><p class="n">2<small>of 5</small></p><h3>We give the price before we take money.</h3><p>One total and the number of days, in writing. Government fees are named separately.</p></div>
+            <figure><img src="images/gen/m2.jpg" alt="A man in a navy blazer on a linen sofa checking a price on his phone, calm and relieved" width="1800" height="1200" loading="lazy"><p class="proof"><b>Fee BDT 3,500</b><span>Ready in 4 days</span></p></figure>
+          </article>
+          <article class="step" data-i="2">
+            <div class="step-text"><p class="n">3<small>of 5</small></p><h3>A checked expert does the work.</h3><p>We matched their number with its register. That is what the saffron seal means.</p></div>
+            <figure><img src="images/gen/c3-signing.jpg" alt="A hand pressing a rubber stamp onto a document on a tidy oak desk" width="1800" height="1208" loading="lazy"><p class="proof"><b><i aria-hidden="true"></i>Seal</b><span>Registration number checked</span></p></figure>
+          </article>
+          <article class="step" data-i="3">
+            <div class="step-text"><p class="n">4<small>of 5</small></p><h3>You read it and approve.</h3><p>Nothing is sent or filed until you say yes. A correction is free.</p></div>
+            <figure><img src="images/gen/still-life.jpg" alt="An oak desk with a stamped paper, an ink pad and a ribboned folder" width="1400" height="1045" loading="lazy"><p class="proof"><b>Draft ready</b><span>Approve it, or ask for a correction</span></p></figure>
+          </article>
+          <article class="step" data-i="4">
+            <div class="step-text"><p class="n">5<small>of 5</small></p><h3>We file it and send the proof.</h3><p>You get the acknowledgement receipt and a message before the next date.</p></div>
+            <figure><img src="images/gen/m5.jpg" alt="A woman in a light blue shirt smiling on a phone call, her laptop open on a white table" width="1800" height="1200" loading="lazy"><p class="proof"><b>Submitted</b><span>Acknowledgement receipt attached</span></p></figure>
+          </article>
+        </div>
+        <div class="how-end"><a class="btn" href="services.html">Start a service</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec trust">
+  <div class="wrap">
+    <div class="trust-head">
+      <h2 class="rv">Every lawyer's number is checked.</h2>
+      <p class="sec-lead rv">We compare one number with its register: bar enrolment for advocates, registration for tax practitioners, membership for chartered accountants. Nothing else is claimed.</p>
+    </div>
+    <div class="proof-card rv" id="proof" aria-label="How a lawyer's number is checked">
+      <div class="pc-person">
+        <img id="pc-photo" src="" alt="" width="720" height="720">
+        <div><p class="pc-name" id="pc-name"></p><p class="pc-role" id="pc-role"></p></div>
+      </div>
+      <div class="pc-compare">
+        <div class="pc-row"><span>Number on the profile</span><b class="num" id="pc-n1"></b></div>
+        <div class="pc-join" aria-hidden="true"><i></i><em>matches</em></div>
+        <div class="pc-row"><span>Number in the register</span><b class="num" id="pc-n2"></b></div>
+      </div>
+      <div class="pc-seal"><span class="seal" aria-hidden="true"></span><p>Seal shown<br>on the profile</p></div>
+    </div>
+    <ul class="deals rv">
+      <li><div><h3>You cancel before the work starts</h3><p>We return our whole fee.</p></div><span aria-hidden="true">&rarr;</span><b>Full refund</b></li>
+      <li><div><h3>Something is wrong after it starts</h3><p>The correction costs you nothing.</p></div><span aria-hidden="true">&rarr;</span><b>Free fix</b></li>
+      <li><div><h3>Your papers show more work</h3><p>We ask before the fee changes. Cancel and we return our fee.</p></div><span aria-hidden="true">&rarr;</span><b>You decide</b></li>
+      <li><div><h3>We cannot do the work</h3><p>You get the reason in writing.</p></div><span aria-hidden="true">&rarr;</span><b>Refund and reason</b></li>
+    </ul>
+    <p class="trust-end rv"><a class="link" href="how-it-works.html#seals">What the seal means</a></p>
+  </div>
+</section>
+
+<section class="sec call" id="call">
+  <div class="wrap">
+    <div class="call-grid">
+      <figure class="rv"><img src="images/gen/advocate-wide.jpg" alt="A woman advocate in a black coat holding a folder in a bright glass-walled law firm corridor" width="2000" height="1342" loading="lazy" class="pos-face"></figure>
+      <div class="call-body">
+        <div><h2 class="rv">Not sure what you need? We will call you.</h2>
+        <p class="sec-lead rv">Free help with choosing a service. The caller does not give legal or tax advice.</p></div>
+        <div><form id="talk" class="rv" novalidate>
+          <div class="field"><label for="n">Your name</label><input class="input" id="n" autocomplete="name"><p class="err" id="n-e" role="alert"></p></div>
+          <div class="field"><label for="p">Mobile number</label><input class="input" id="p" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"><p class="err" id="p-e" role="alert"></p></div>
+          <button class="btn" type="submit">Request the call</button>
+        </form>
+        <p class="done" id="done" role="status" tabindex="-1"></p></div>
+      </div>
+    </div>
+    <div class="pro rv"><p><b>Are you a lawyer or tax professional in Dhaka?</b> List your profile and choose your fee band.</p><a class="link" href="for-lawyers.html">See how listing works</a></div>
+  </div>
+</section>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  const D = window.LAWSEAL, F = D.format;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Five service groups, from the data */
+  const groups = [
+    ["tax", "Tax returns and notices", "Your return prepared, approved by you, then filed.", "tax-return.html", "images/gen/s-tax.jpg", "A laptop, calculator and tax papers on an oak desk"],
+    ["business", "Licence and company", "Trade licence, company, VAT and trademark.", "services.html#business", "images/gen/s-business.jpg", "A shop owner in a charcoal blazer at the door of his shop"],
+    ["property", "Land and deeds", "A lawyer reads the papers before you pay the seller.", "services.html#property", "images/gen/s-property.jpg", "A couple holding a house key above property papers"],
+    ["family", "Inheritance and succession", "Who receives what, and the court papers to claim it.", "services.html#family", "images/gen/s-family.jpg", "A mother and daughter reading a document together"],
+    ["documents", "Notices and agreements", "Cheque notices, affidavits and agreements, checked by a lawyer.", "services.html#documents", "images/gen/s-documents.jpg", "A woman in a beige blazer signing an agreement at an oak desk"]
+  ];
+  const cards = document.getElementById("cards");
+  cards.innerHTML = groups.map(g => {
+    const min = Math.min(...D.services.filter(s => s.group === g[0]).map(s => s.price));
+    return `<a class="card rv" href="${g[3]}"><div class="ph"><img src="${g[4]}" alt="${g[5]}" loading="lazy"></div><h3>${g[1]}</h3><p>${g[2]}</p><span class="price">From ${F.bdt(min)} <span aria-hidden="true">&rarr;</span></span></a>`;
+  }).join("");
+  const cardEls = [...cards.querySelectorAll(".card")];
+  cardEls.forEach((el, i) => { el.style.transitionDelay = (i * 60) + "ms"; });
+  window.rvObserve(cardEls);
+
+  /* Proof card: one checked profile */
+  const pl = D.lawyers.find(l => l.checked);
+  document.getElementById("pc-photo").src = pl.photo;
+  document.getElementById("pc-name").textContent = pl.name;
+  document.getElementById("pc-role").textContent = "Advocate, " + pl.chamber;
+  document.getElementById("pc-n1").textContent = pl.enrolment;
+  document.getElementById("pc-n2").textContent = pl.enrolment;
+
+  /* How we work: pinned and scroll-driven on wide screens, stacked elsewhere */
+  const how = document.getElementById("how"), track = document.getElementById("track");
+  const steps = [...document.querySelectorAll(".step")];
+  let scrub = false, cur = -1;
+  const can = () => innerWidth > 960 && innerHeight >= 700 && !reduce;
+  const prog = [...document.querySelectorAll("#prog li")];
+  const set = i => { if (i === cur) return; cur = i; steps.forEach((s, n) => s.classList.toggle("on", n === i)); prog.forEach((p, n) => p.classList.toggle("done", n <= i)); };
+  const update = () => {
+    if (!scrub) return;
+    const span = track.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span));
+    set(Math.min(4, Math.floor(p * 5)));
+  };
+  const mode = () => {
+    const on = can();
+    if (on !== scrub) { scrub = on; how.classList.toggle("is-scrub", on); cur = -1; if (!on) steps.forEach(s => s.classList.remove("on")); }
+    update();
+  };
+  let tick = false;
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } }, { passive: true });
+  addEventListener("resize", mode);
+  mode();
+
+  /* Call-back */
+  document.getElementById("talk").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = document.getElementById("n"), p = document.getElementById("p");
+    const bad = (el, msg) => { document.getElementById(el.id + "-e").textContent = msg; el.setAttribute("aria-invalid", msg ? "true" : "false"); return !!msg; };
+    const a = bad(n, n.value.trim().length > 1 ? "" : "Enter your name.");
+    const b = bad(p, /^01\d{9}$/.test(p.value.trim()) ? "" : "Enter an 11-digit mobile number.");
+    if (a || b) { (a ? n : p).focus(); return; }
+    const done = document.getElementById("done");
+    done.textContent = "Request received. We will call " + p.value.trim() + ".";
+    e.target.hidden = true; done.focus();
+  });
+</script>
+</body>
+</html>

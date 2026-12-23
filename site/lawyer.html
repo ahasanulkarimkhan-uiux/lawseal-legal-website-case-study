@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="lawyers">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="profile">
+  <div class="wrap grid">
+    <figure id="photo"></figure>
+    <div>
+      <a class="crumb" id="back" href="results.html">Back to the list</a>
+      <div id="head"></div>
+      <dl class="facts-line" id="facts"></dl>
+
+      <section class="bookbox" aria-label="Book a consultation">
+        <div class="top"><h2>30-minute consultation</h2><span class="band" id="band-name"></span></div>
+        <p class="fee" id="fee"></p>
+        <p class="when" id="when">Choose a time</p>
+        <div class="slots" id="slots" role="group" aria-label="Available times"></div>
+        <a class="btn" id="book" href="book.html">Book consultation</a>
+        <p class="note" id="advice"></p>
+      </section>
+      <p class="mt-16"><a class="link" href="call-back.html">Ask a question by phone first</a></p>
+
+      <section class="pblock"><h2>Helps with</h2><ul class="helps" id="helps"></ul></section>
+      <section class="pblock"><h2>Before you meet</h2>
+        <ul class="facts">
+          <li>Any paper that started the problem: a tax notice, a returned cheque, a deed or a letter.</li>
+          <li>Your national ID card.</li>
+          <li>Dates written in order, even if you are unsure of some.</li>
+          <li>The one question you most want answered.</li>
+        </ul></section>
+      <section class="pblock"><div class="more">
+        <details><summary>What the seal means</summary><div class="body"><p id="verified-text"></p></div></details>
+        <details><summary>How fee bands work</summary><div class="body"><p id="bands-text"></p></div></details>
+      </div></section>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, params, esc, lawyer } = LS;
+  const $ = id => document.getElementById(id);
+  const l = lawyer(params.get("id")), b = F.band(l.band);
+  document.title = l.name + " | Lawseal";
+  $("photo").innerHTML = `<img src="${l.photo}" alt="${esc(l.name)}" width="720" height="720">`;
+  $("head").innerHTML = `<h1>${esc(l.name)}</h1><p class="sub">${l.years} years in practice, chamber in ${esc(l.chamber)}</p>
+    <div class="seal-line">${l.checked ? `<span class="chip"><i aria-hidden="true"></i>${D.kinds[l.kind].checked}</span><span class="num">${l.enrolment}</span>` : `<span class="chip no"><i aria-hidden="true"></i>Enrolment not yet checked</span>`}</div>`;
+  $("facts").innerHTML = [["Languages", l.languages.join(", ")], ["Chamber", l.chamber], ["Next free time", l.next]].map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("");
+  $("helps").innerHTML = l.areas.map(a => `<li><div><h3>${F.area(a).name}</h3><p>${F.area(a).example}</p></div><a class="link" href="results.html?area=${a}">Others in this area</a></li>`).join("");
+  $("verified-text").textContent = l.checked ? D.copy.verified : D.copy.verified + " This person's number has not been checked yet, so no seal is shown.";
+  $("bands-text").textContent = D.copy.bands;
+  $("band-name").textContent = b.name;
+  $("fee").textContent = F.bdt(b.price);
+  $("advice").textContent = D.copy.notAdvice;
+  const slots = [l.next, ...D.slots.filter(s => s !== l.next)].slice(0, 4);
+  let slot = l.next;
+  const draw = () => {
+    $("slots").innerHTML = slots.map(s => `<button type="button" class="tpill" aria-pressed="${s === slot}">${s}</button>`).join("");
+    $("book").href = `book.html?lawyer=${l.id}&slot=${encodeURIComponent(slot)}`;
+    $("book").textContent = "Book " + slot;
+  };
+  $("slots").addEventListener("click", e => {
+    const p = e.target.closest(".tpill"); if (!p) return;
+    slot = p.textContent; draw(); $("slots").querySelector('[aria-pressed="true"]').focus();
+  });
+  draw();
+  if (!l.checked) { $("when").textContent = "Booking opens after we finish the check."; $("slots").hidden = true; $("book").hidden = true; }
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a lawyer in Dhaka | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="lawyers">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1 id="title" class="rv">Lawyers and tax experts in Dhaka.</h1>
+    <p class="lead-p rv">Fee band and what we checked are on every card. Nothing is ranked or promoted.</p>
+    <form class="search rv" id="search" role="search">
+      <label class="vh" for="words">Describe your problem in your own words</label>
+      <input class="input" id="words" autocomplete="off" placeholder="Describe it in your own words: my client's cheque bounced">
+      <button class="btn" type="submit">Find help</button>
+    </form>
+    <div class="examples rv" id="examples" aria-label="Examples"></div>
+    <p class="say" id="search-note" role="status"></p>
+  </div>
+</section>
+
+<div class="fbar">
+  <div class="wrap">
+    <div class="pill-row" id="areas" role="group" aria-label="Practice area"></div>
+    <div class="tools">
+      <span class="selwrap"><label class="vh" for="lang">Language</label><select id="lang"><option value="">Any language</option><option value="Bangla">Bangla</option><option value="English">English</option></select></span>
+      <span class="selwrap"><label class="vh" for="band">Fee for 30 minutes</label><select id="band"></select></span>
+      <button class="tpill" type="button" id="p-today" aria-pressed="false">Free today</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="count-line"><p id="count" role="status"></p><div class="acts"><button class="link btn-quiet" type="button" id="clear-all" hidden>Clear all</button><a class="link" href="how-it-works.html#seals">What the seal means</a></div></div>
+  <div class="pgrid" id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>Nobody listed matches all of these.</h2>
+    <p>Remove a filter, or leave a number and we will call you to find the closest fit.</p>
+    <div class="go"><button class="btn btn-secondary" type="button" id="clear">Clear filters</button><a class="btn" href="call-back.html">Request a call-back</a></div>
+  </div>
+  <p class="fine-note note-gap"><strong>Not legal or tax advice.</strong> <span id="not-advice"></span></p>
+</div>
+<div class="drawer-back" id="back"></div>
+<aside class="drawer" id="detail" role="dialog" aria-modal="true" aria-label="Selected person" tabindex="-1"></aside>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, params, esc, areas } = LS;
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { area: "", lang: "", band: "", today: false };
+  if (D.areas.some(a => a.id === params.get("area"))) state.area = params.get("area");
+  if (D.bands.some(b => b.id === params.get("band"))) state.band = params.get("band");
+  $("not-advice").textContent = D.copy.notAdvice;
+
+  /* Controls */
+  $("areas").innerHTML = [{ id: "", name: "Everyone" }, ...D.areas].map(a => `<button class="tpill" type="button" data-area="${a.id}" aria-pressed="false">${a.name}</button>`).join("");
+  $("band").innerHTML = `<option value="">Any fee</option>` + D.bands.map(b => `<option value="${b.id}">${b.name}, ${F.bdt(b.price)}</option>`).join("");
+  $("areas").addEventListener("click", e => { const b = e.target.closest("[data-area]"); if (b) { state.area = b.dataset.area; $("search-note").textContent = ""; draw(); } });
+  $("lang").addEventListener("change", e => { state.lang = e.target.value; draw(); });
+  $("band").addEventListener("change", e => { state.band = e.target.value; draw(); });
+  $("p-today").addEventListener("click", () => { state.today = !state.today; draw(); });
+  const reset = () => { state.area = ""; state.lang = ""; state.band = ""; state.today = false; $("search-note").textContent = ""; draw(); };
+  $("clear").addEventListener("click", reset);
+  $("clear-all").addEventListener("click", reset);
+
+  /* Selection opens a drawer from the side */
+  let sel = null, slot = null, opener = null;
+  const sheet = $("detail"), back = $("back");
+  document.body.append(back, sheet);
+  const behind = [$("hdr"), $("main"), $("ftr")];
+  const setBehind = on => behind.forEach(e => { if (e) e.inert = on; });
+  const closeSheet = () => { sheet.classList.remove("open"); back.classList.remove("open"); setBehind(false); if (opener) { opener.focus(); opener = null; } };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+  sheet.addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const items = [...sheet.querySelectorAll("a[href], button:not([disabled])")];
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const drawDetail = () => {
+    const l = sel, b = F.band(l.band);
+    const slots = [l.next, ...D.slots.filter(s => s !== l.next)].slice(0, 4);
+    sheet.innerHTML = `<div class="top"><button class="tpill" type="button" id="close-sheet">Close</button></div>
+      <figure><img src="${l.photo}" alt="" width="720" height="720"></figure>
+      <div><h2>${esc(l.name)}</h2><p class="sub">${l.years} years &middot; ${l.languages.join(", ")} &middot; ${esc(l.chamber)}</p></div>
+      <div class="tags">${l.areas.map(a => `<span>${F.area(a).name}</span>`).join("")}</div>
+      <p class="note">${l.checked ? `<b>${D.kinds[l.kind].checked}.</b> ${l.enrolment} matched ${D.kinds[l.kind].record}.` : "Enrolment not yet checked. The seal is not shown for this person."}</p>
+      <p class="fee-line"><strong>${F.bdt(b.price)}</strong><span>${b.name}, 30 minutes</span></p>
+      ${l.checked ? `<div><p class="note">Choose a time</p><div class="slots" role="group" aria-label="Available times">${slots.map(s => `<button class="tpill slot" type="button" aria-pressed="${s === slot}">${s}</button>`).join("")}</div></div>
+      <a class="btn" href="book.html?lawyer=${l.id}&slot=${encodeURIComponent(slot)}">Book ${slot} for ${F.bdt(b.price)}</a>` : '<p class="note">Booking opens after the check.</p>'}
+      <a class="link" href="lawyer.html?id=${l.id}">View full profile</a>`;
+  };
+  const select = (id, card) => {
+    sel = D.lawyers.find(l => l.id === id); slot = sel.next; opener = card;
+    drawDetail(); sheet.classList.add("open"); back.classList.add("open"); setBehind(true);
+    sheet.querySelector("#close-sheet").focus();
+  };
+  sheet.addEventListener("click", e => {
+    if (e.target.closest("#close-sheet")) { closeSheet(); return; }
+    const sl = e.target.closest(".slot"); if (!sl) return;
+    slot = sl.textContent; drawDetail();
+    sheet.querySelector('.slot[aria-pressed="true"]')?.focus();
+  });
+  back.addEventListener("click", closeSheet);
+  $("list").addEventListener("click", e => { const c = e.target.closest(".pc"); if (c) select(c.dataset.id, c); });
+
+  /* Results */
+  const filtered = () => D.lawyers.filter(l =>
+    (!state.area || l.areas.includes(state.area)) && (!state.lang || l.languages.includes(state.lang)) &&
+    (!state.band || state.band === l.band) && (!state.today || l.next.startsWith("Today")));
+  const draw = () => {
+    const list = filtered();
+    $("title").textContent = state.area ? F.area(state.area).name + " help in Dhaka." : "Lawyers and tax experts in Dhaka.";
+    $("count").textContent = list.length + (list.length === 1 ? " person" : " people");
+    $("empty").hidden = list.length > 0;
+    $("clear-all").hidden = !(state.area || state.lang || state.band || state.today);
+    $("p-today").setAttribute("aria-pressed", String(state.today));
+    $("lang").value = state.lang; $("band").value = state.band;
+    document.querySelectorAll("[data-area]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.area === state.area)));
+    $("list").innerHTML = list.map(l => {
+      const b = F.band(l.band);
+      return `<button class="pc" type="button" data-id="${l.id}" aria-label="${esc(l.name)}, ${F.bdt(b.price)}. Open details">
+        <span class="ph"><img src="${l.photo}" alt="" width="720" height="720" loading="lazy">${l.checked ? `<span class="dot"><i aria-hidden="true"></i>${D.kinds[l.kind].checked}</span>` : ""}</span>
+        <h2>${esc(l.name)}</h2><span class="area">${areas(l)}</span><span class="fee">${F.bdt(b.price)}<small>${b.name}, 30 minutes</small></span>
+      </button>`;
+    }).join("");
+  };
+
+  /* Plain words to practice area */
+  const words = { tax: /tax|return|\btin\b|vat|nbr/i, family: /divorce|inherit|custody|marriage|family|husband|wife/i, land: /land|flat|property|mutation|deed|plot/i, contract: /cheque|check|money|agreement|contract|client|business|payment|owe/i, criminal: /police|bail|arrest|theft|case|complaint|threat/i, employment: /job|salary|employer|fired|dues|office|termination/i };
+  const ask = text => {
+    const hit = Object.keys(words).find(k => words[k].test(text));
+    if (hit) { state.area = hit; $("search-note").textContent = "Showing " + F.area(hit).name.toLowerCase() + ". Change the area if that is not it."; }
+    else { state.area = ""; $("search-note").textContent = text ? "We could not match those words to an area. Everyone listed is shown." : "Type a few words about the problem."; }
+    draw();
+  };
+  $("search").addEventListener("submit", e => { e.preventDefault(); ask($("words").value.trim()); });
+  const examples = ["My client's cheque bounced", "I got a tax notice", "Buying a flat in Mirpur", "Divorce and custody"];
+  $("examples").innerHTML = examples.map(x => `<button type="button">${x}</button>`).join("");
+  $("examples").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("words").value = b.textContent; ask(b.textContent); } });
+  draw();
+  window.rvObserve(document.querySelectorAll(".rv"));
+</script>
+</body>
+</html>

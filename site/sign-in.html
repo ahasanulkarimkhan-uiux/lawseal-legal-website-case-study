@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="sign-in">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <h1>Sign in or create your account</h1>
+    <p id="why">Your mobile number is your account. There is no password to remember.</p>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="auth">
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Account type">
+        <button class="tab" type="button" role="tab" id="tab-client" aria-controls="client" aria-selected="true">I need help</button>
+        <button class="tab" type="button" role="tab" id="tab-lawyer" aria-controls="lawyer-panel" aria-selected="false">I am a professional</button>
+      </div>
+
+      <div id="client" role="tabpanel" aria-labelledby="tab-client" class="group">
+        <form id="phone-form" novalidate class="group">
+          <div class="field"><label for="name">Your name</label><input class="input" id="name" autocomplete="name"></div>
+          <div class="field"><label for="phone">Mobile number</label><input class="input" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+          <button class="btn btn-primary" type="submit">Send me a code</button>
+        </form>
+        <form id="code-form" novalidate class="group" hidden>
+          <p id="sent" role="status"></p>
+          <div class="field"><label for="code">6-digit code</label><input class="input mono" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="actions-row"><button class="btn btn-primary" type="submit">Verify and continue</button><button class="btn btn-quiet" type="button" id="resend">Send a new code</button><button class="btn btn-quiet" type="button" id="change">Change number</button></div>
+        </form>
+      </div>
+
+      <div id="lawyer-panel" role="tabpanel" aria-labelledby="tab-lawyer" class="group" hidden>
+        <form id="lawyer-form" novalidate class="group">
+          <div class="field"><label for="l-name">Name as registered</label><input class="input" id="l-name" autocomplete="name"></div>
+          <div class="field"><label for="l-phone">Mobile number</label><input class="input" id="l-phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+          <div class="field"><label for="kind">I am</label><select class="select" id="kind"><option value="advocate">An advocate</option><option value="itp">An income tax practitioner</option><option value="ca">A chartered accountant</option></select></div>
+          <div class="field"><label for="enrol" id="enrol-label">Bar council enrolment number</label><input class="input mono" id="enrol" autocapitalize="characters" placeholder="BC-00000"><span class="hint" id="enrol-hint">We check this number only, against the council's public record.</span></div>
+          <div id="enrol-message"></div>
+          <button class="btn btn-primary" type="submit">Check and create profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>What signing in gives you</h2>
+      <ul class="ticks">
+        <li>Your bookings and services in one place.</li>
+        <li>Your answers kept, so a correction takes a minute.</li>
+        <li>A message before a date on your document runs out.</li>
+      </ul>
+      <p class="small">We use your number to send codes and updates about your own orders.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { params, store, validate, isPhone } = LS;
+  const $ = id => document.getElementById(id);
+  /* Only return to a page of this site */
+  const wanted = params.get("return") || "";
+  const back = /^[a-z-]+\.html(\?[^#]*)?$/.test(wanted) ? wanted : "account.html";
+  if (wanted) $("why").textContent = "Sign in to finish. Everything you filled in is kept.";
+
+  const tabs = [$("tab-client"), $("tab-lawyer")];
+  const select = i => tabs.forEach((t, n) => {
+    t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = n !== i;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { select(1 - i); tabs[1 - i].focus(); } });
+  });
+  select(location.hash === "#lawyer" ? 1 : 0);
+  window.addEventListener("hashchange", () => select(location.hash === "#lawyer" ? 1 : 0));
+
+  /* Name and number already typed on the order or booking */
+  const asked = /doc=([\w-]+)/.exec(back);
+  const typed = back.startsWith("book.html") ? store.get("booking", {}) : asked ? store.get("answers." + asked[1], {}) : {};
+  $("name").value = typed.name || ""; $("phone").value = typed.phone || "";
+  $("resend").addEventListener("click", () => {
+    LS.setError($("code"), ""); $("code").value = "";
+    $("sent").textContent = "We sent a new code to " + $("phone").value.trim() + ".";
+    $("code").focus();
+  });
+  $("phone-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validate([[$("name"), v => v.length > 1, "Enter your name."], [$("phone"), isPhone, "Enter an 11-digit mobile number."]])) return;
+    $("phone-form").hidden = true; $("code-form").hidden = false;
+    $("sent").textContent = "We sent a code to " + $("phone").value.trim() + ".";
+    $("code").focus();
+  });
+  $("change").addEventListener("click", () => { $("code-form").hidden = true; $("phone-form").hidden = false; $("phone").focus(); });
+  $("code-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validate([[$("code"), v => /^\d{6}$/.test(v) && v !== "000000", "That code does not match. Check the message, or send a new code."]])) return;
+    store.set("user", { name: $("name").value.trim(), phone: $("phone").value.trim() });
+    location.href = back;
+  });
+  const registers = {
+    advocate: ["BC", "Bar council enrolment number", "the council's public record"],
+    itp: ["ITP", "Practitioner registration number", "the register of practitioners"],
+    ca: ["ICAB", "ICAB membership number", "the institute's member list"]
+  };
+  $("kind").addEventListener("change", () => {
+    const [prefix, label, record] = registers[$("kind").value];
+    $("enrol-label").textContent = label;
+    $("enrol").placeholder = prefix + "-00000";
+    $("enrol-hint").textContent = "We check this number only, against " + record + ".";
+    LS.setError($("enrol"), "");
+  });
+  $("lawyer-form").addEventListener("submit", e => {
+    e.preventDefault();
+    $("enrol-message").innerHTML = "";
+    if (!validate([
+      [$("l-name"), v => v.length > 1, "Enter your name as registered."],
+      [$("l-phone"), isPhone, "Enter an 11-digit mobile number."],
+      [$("enrol"), v => new RegExp("^" + registers[$("kind").value][0] + "-[0-9]{5}$", "i").test(v), "Use the format " + registers[$("kind").value][0] + "-00000."]
+    ])) return;
+    if ($("enrol").value.trim().endsWith("9")) {
+      $("enrol-message").innerHTML = '<div class="alert" role="alert"><strong>We could not find that number</strong><p>Your account is saved but not listed. Check the number, or <a href="call-back.html">ask us to look again</a>.</p></div>';
+      return;
+    }
+    location.href = "dashboard.html";
+  });
+</script>
+</body>
+</html>

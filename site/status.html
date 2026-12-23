@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order status | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="documents">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <a class="crumb" href="account.html">My account</a>
+    <h1 id="title">Order status</h1>
+    <p id="lede"></p>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="layout">
+    <div class="group">
+      <div id="action"></div>
+      <section class="panel">
+        <h2>Where your order is</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+    <aside class="aside" aria-label="Order summary">
+      <section class="ticket" id="slip"></section>
+      <a class="btn btn-secondary" id="ask" href="call-back.html">Ask about this order</a>
+      <a class="btn btn-quiet" id="cancel" href="call-back.html?topic=cancel" hidden>Ask to cancel</a>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="forms.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, R, params, store, esc, service, option, price, isReview, orderRef, days, ticket, payment, failedMessage } = LS;
+  const $ = id => document.getElementById(id);
+  const d = service(params.get("doc") || store.get("order", {}).doc), f = LAWSEAL_FORMS[d.id];
+  const ref = orderRef(d), draft = d.type === "draft";
+  const order = store.get("orders", []).find(o => o.ref === ref);
+  const state = params.get("state") || (order && order.status) || "waiting";
+  let a = store.get("answers." + d.id, null);
+  if (!a || !a.name) a = LAWSEAL_EXAMPLE;
+  let total = order ? order.total : price(d, a);
+  const lower = d.name.startsWith("e-TIN") || d.name.startsWith("VAT") ? d.name : d.name.charAt(0).toLowerCase() + d.name.slice(1);
+  const receipt = d.id === "tax-return" ? "Acknowledgement receipt" : "Completion record";
+  const rows = () => `<dl class="approve-list"><div><dt>Name</dt><dd>${esc(a.name)}</dd></div>${f.fields.filter(x => x.type !== "file" && (x.options || a[x.id])).map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.options ? option(d, a).name : a[x.id])}</dd></div>`).join("")}</dl>`;
+  const paid = ["done", "Paid", "Your payment was confirmed."];
+  /* Reports are read and kept. Everything else is submitted to an office, so it needs written permission. */
+  const filing = !draft && !["deed-check", "inheritance"].includes(d.id);
+  const authKey = "auth." + ref;
+  const authorise = `<form id="auth" class="panel" novalidate><h2>Your written permission</h2>
+    <label class="check"><input type="checkbox" id="auth-true"> I have read these details and they are true.</label>
+    <label class="check"><input type="checkbox" id="auth-send"> I authorise the expert on this order to submit it to the government office for me.</label>
+    <div class="field"><label for="auth-name">Type your full name to sign</label><input class="input" id="auth-name" autocomplete="name" aria-describedby="auth-hint"><span class="hint" id="auth-hint">As written above: ${esc(a.name)}. If the office needs a signed paper form, your expert tells you.</span></div>
+    <p class="error-text" id="auth-error" role="alert"></p>
+    <p class="small">${esc(D.copy.secrets)} Nothing is sent until you press the button.</p>
+    <div class="actions-row"><button class="btn btn-primary" type="submit">Authorise and send</button><a class="btn btn-secondary" href="status.html?doc=${d.id}&state=correction">Something is wrong</a></div></form>`;
+
+  const draftViews = {
+    waiting: {
+      title: "A lawyer is checking your " + lower, review: "In progress",
+      lede: "You do not need to do anything. We send a message to your mobile when it is ready.",
+      steps: [paid, ["now", "Lawyer review", "Expected within " + days(d.days) + "."], ["", "Download", "The file appears on this page."]],
+      action: ""
+    },
+    correction: {
+      title: "The lawyer has one question", review: "Paused",
+      lede: "Your order is paused until you answer. Your answers are kept and you do not pay again.",
+      steps: [paid, ["stop", "Correction asked", "Waiting for your answer."], ["", "Download", "Follows the review."]],
+      action: f.fix ? `<section class="alert"><strong>${f.fix[0]}</strong><p>${f.fix[1]}</p><div class="actions-row"><a class="btn btn-primary" href="order.html?doc=${d.id}">Update my answers</a></div></section>` : ""
+    },
+    delivered: {
+      title: "Your " + lower + " is ready", review: "Complete",
+      lede: "A lawyer has checked it. Read it once before you print.",
+      steps: [paid, ["done", "Lawyer review", "Checked by a lawyer."], ["done", "Ready", "Download below."]],
+      action: `<section class="panel"><h2>What to do next</h2><div class="actions-row"><button class="btn btn-primary" type="button" id="download">Save as PDF</button></div>
+        <ul class="ticks">${(f.after || []).map(t => `<li>${t}</li>`).join("")}</ul></section><article class="sheet" id="file" aria-label="Reviewed document"></article>`
+    }
+  };
+  const workViews = {
+    waiting: {
+      title: "An expert is working on your " + lower, review: "In progress",
+      lede: "You do not need to do anything. We message your mobile when it is ready for you to read.",
+      steps: [paid, ["now", "Expert works", "Our part takes about " + days(d.days) + "."], ["", "You approve", "Nothing is sent or filed before this."], ["", "Done", receipt + " appears here."]],
+      action: ""
+    },
+    correction: {
+      title: "The expert needs one more paper", review: "Paused",
+      lede: "Your order is paused until you send it. You do not pay again.",
+      steps: [paid, ["stop", "Paper asked", "Waiting for you."], ["", "You approve", "Follows the work."], ["", "Done", receipt + " appears here."]],
+      action: `<section class="alert"><strong>Please send a clearer copy</strong><p>One page of your papers cannot be read. Photograph it again in daylight with all four corners visible.</p><div class="actions-row"><a class="btn btn-primary" href="order.html?doc=${d.id}">Add the paper</a></div></section>`
+    },
+    approve: {
+      title: "Read it before it goes", review: "Waiting for you",
+      lede: "Your expert has finished. Nothing is sent or filed until you approve.",
+      steps: [paid, ["done", "Expert works", "Finished."], ["now", "You approve", "Waiting for you."], ["", "Done", receipt + " appears here."]],
+      action: `<section class="panel"><h2>Check these details</h2>${rows()}</section>` + (filing ? authorise : `<div class="actions-row"><button class="btn btn-primary" type="button" id="approve">Approve the report</button><a class="btn btn-secondary" href="status.html?doc=${d.id}&state=correction">Something is wrong</a></div>`)
+    },
+    delivered: {
+      title: "Your " + lower + " is done", review: "Complete",
+      lede: "Keep the record below with your papers. It stays in your account.",
+      steps: [paid, ["done", "Expert works", "Finished."], ["done", "You approve", "Approved by you."], ["done", "Done", receipt + " is below."]],
+      action: `<section class="panel"><h2>${receipt}</h2><div class="actions-row"><button class="btn btn-primary" type="button" id="download">Save as PDF</button></div></section><article class="sheet" id="file" aria-label="${receipt}"></article>`
+    }
+  };
+  /* Quoted work: a paid review, then a written quote the client accepts or declines */
+  const quoteAmount = d.pricing === "review" ? d.price : 40000;
+  const reviewViews = {
+    reviewing: {
+      title: "A lawyer is reading your papers", review: "Review",
+      lede: "You get a written quote within " + R.quoteHours + " hours. Nothing more is charged until you accept it.",
+      steps: [["done", "Review fee paid", F.bdt(R.reviewFee) + ", confirmed."], ["now", "Lawyer reads your papers", "A written quote within " + R.quoteHours + " hours."], ["", "You decide", "Accept the quote or stop here."], ["", "Work starts", "Only after you accept."]],
+      action: ""
+    },
+    quote: {
+      title: "Your written quote is ready", review: "Waiting for you",
+      lede: "Read it, then accept or stop. The quote stays valid for " + R.quoteDays + " days.",
+      steps: [["done", "Review fee paid", F.bdt(R.reviewFee) + ", confirmed."], ["done", "Lawyer read your papers", "Quote written."], ["now", "You decide", "Valid for " + R.quoteDays + " days."], ["", "Work starts", "Only after you accept."]],
+      action: `<section class="panel quote-panel"><h2>The quote</h2><dl class="approve-list"><div><dt>Work</dt><dd>${esc(d.name)}, as described in your papers</dd></div><div><dt>Our fee</dt><dd>${F.bdt(quoteAmount)}</dd></div><div><dt>Review fee already paid</dt><dd>${F.bdt(R.reviewFee)}, taken off</dd></div><div><dt>You pay now</dt><dd><strong>${F.bdt(quoteAmount - R.reviewFee)}</strong></dd></div><div><dt>Paid separately</dt><dd>${esc(LS.extra(d))}</dd></div></dl>
+        <p class="small">If the work grows by up to ${R.absorb}% of this fee, we absorb it. Anything more, we ask first.</p>
+        <div class="actions-row"><button class="btn btn-primary" type="button" data-accept="${quoteAmount - R.reviewFee}" data-new="${quoteAmount}">Accept and pay ${F.bdt(quoteAmount - R.reviewFee)}</button><button class="btn btn-secondary" type="button" id="decline">Stop here</button></div>
+        <p class="small">If you stop, you have paid only the ${F.bdt(R.reviewFee)} review fee. Nothing else is charged.</p><div id="diff-pay"></div></section>`
+    },
+    declined: {
+      title: "You stopped after the quote", review: "Closed",
+      lede: "You paid only the " + F.bdt(R.reviewFee) + " review fee. Nothing else is charged, and your papers stay in your account.",
+      steps: [["done", "Review fee paid", F.bdt(R.reviewFee) + "."], ["done", "Quote written", "You chose not to go ahead."]],
+      action: `<div class="actions-row"><a class="btn btn-secondary" href="order.html?doc=${d.id}">Start again later</a></div>`
+    }
+  };
+  /* Tiered work: the papers show a different tier, so the fee changes only if the client agrees */
+  const cur = d.options ? option(d, a) : null;
+  const next = d.options ? d.options.filter(o => !o.review)[d.options.filter(o => !o.review).indexOf(cur) + 1] || null : null;
+  const why = {
+    "tax-return": "Your bank statement shows rent from a flat, so the return has to cover salary and other income.",
+    "trade-licence": "We found no existing licence for these premises, so this is a new licence rather than a renewal.",
+    "tax-notice": "The notice also asks you to explain figures in the return you filed.",
+    "deed-check": "The record shows more deeds in the property's history than the papers you sent.",
+    company: "The share split you sent has more shareholders than the kind of company you chose.",
+    vat: "Your turnover is above BDT 50 lakh, so the business needs full VAT registration."
+  }[d.id] || "Your papers show a different choice from the one you picked.";
+  const feeView = next ? {
+    title: "Fee change waiting for you", review: "Paused",
+    lede: "Your papers show more work than the choice you paid for. Nothing changes unless you agree.",
+    steps: [paid, ["stop", "Fee change asked", "Work is paused until you answer."], ["", "Expert works", "Continues after your answer."], ["", "You approve", "Nothing is sent or filed before this."]],
+    action: `<section class="panel feechange"><h2>Why the fee would change</h2><p>${esc(why)}</p><dl class="approve-list"><div><dt>You chose</dt><dd>${esc(cur.name)}, ${F.bdt(cur.price)}</dd></div><div><dt>Your papers show</dt><dd>${esc(next.name)}, ${F.bdt(next.price)}</dd></div><div><dt>Difference to pay</dt><dd><strong>${F.bdt(next.price - cur.price)}</strong></dd></div></dl>
+      <div class="actions-row"><button class="btn btn-primary" type="button" data-accept="${next.price - cur.price}" data-new="${next.price}">Accept and pay ${F.bdt(next.price - cur.price)}</button><button class="btn btn-secondary" type="button" id="refund">Cancel and get our fee back</button></div>
+      <p class="small">If you cancel, we return the full ${F.bdt(cur.price)} to the wallet number or card you paid from. Please answer within 7 days.</p><div id="diff-pay"></div></section>`
+  } : null;
+  const cancelledView = {
+    title: "Order cancelled", review: "Cancelled",
+    lede: "We return our full fee to the wallet number or card you paid from within 3 working days.",
+    steps: [paid, ["done", "Cancelled by you", "Before any extra work."], ["now", "Refund", "Our full fee, within 3 working days."]],
+    action: ""
+  };
+  const pendingView = {
+    title: "We are still checking your payment", review: "Not started",
+    lede: "Do not pay again. We have your transaction ID and message your mobile when the payment is confirmed.",
+    steps: [["now", "Payment check", "Waiting for the payment to be confirmed."], ["", draft ? "Lawyer review" : "Expert works", "Starts after the payment is confirmed."], ["", draft ? "Download" : "Done", "Follows the work."]],
+    action: `<section class="panel"><h2>What you can do</h2><p>If the payment cannot be confirmed and money has left your account, we return it to the same number.</p><div class="actions-row"><button class="btn btn-primary" type="button" id="recheck">Check again</button><a class="btn btn-secondary" href="call-back.html">Ask us to check it</a></div></section>`
+  };
+  const views = Object.assign({ pending: pendingView, cancelled: cancelledView }, draft ? draftViews : workViews, isReview(d, a) ? reviewViews : {}, feeView ? { feechange: feeView } : {});
+  const save = status => store.set("orders", [{ ref, doc: d.id, total, status }, ...store.get("orders", []).filter(o => o.ref !== ref)]);
+  const move = (key, status) => {
+    save(status);
+    history.replaceState(null, "", "status.html?doc=" + d.id + "&state=" + key);
+    show(key);
+    $("title").setAttribute("tabindex", "-1"); $("title").focus(); scrollTo(0, 0);
+  };
+
+  const show = key => {
+    const v = views[key] || views.waiting;
+    $("title").textContent = v.title;
+    $("cancel").hidden = key === "delivered";
+    $("lede").textContent = v.lede;
+    $("action").innerHTML = v.action;
+    $("timeline").innerHTML = v.steps.map(s => `<li class="${s[0]}"${s[0] === "now" || s[0] === "stop" ? ' aria-current="step"' : ""}><div><h3>${s[1]}</h3><p class="small">${s[2]}</p></div></li>`).join("");
+    ticket($("slip"), { ref, total, rows: [["Service", d.name], ["Paid", key === "pending" ? "Being checked" : "Yes"], [draft ? "Review" : "Work", v.review]] });
+    const file = $("file");
+    if (file) file.innerHTML = draft
+      ? `<p class="draft">${ref} · Reviewed</p><h2>${esc(d.name)}</h2>${f.body(a, a.name).map(p => `<p>${esc(p)}</p>`).join("")}<p class="mt-32">Signature: ____________________</p>`
+      : `<p class="draft">${ref} · ${receipt}</p><h2>${esc(d.name)}</h2><p>${filing ? "Submitted with your written permission, signed " + esc(store.get(authKey, { name: a.name, date: "7 December" }).name) + " on " + esc(store.get(authKey, { date: "7 December" }).date) + "." : "Completed after your approval."}</p>${rows()}`;
+    $("download")?.addEventListener("click", () => window.print());
+    $("approve")?.addEventListener("click", () => move("delivered", "delivered"));
+    $("recheck")?.addEventListener("click", () => move(isReview(d, a) ? "reviewing" : "waiting", isReview(d, a) ? "reviewing" : "waiting"));
+    $("decline")?.addEventListener("click", () => move("declined", "declined"));
+    $("refund")?.addEventListener("click", () => move("cancelled", "cancelled"));
+    /* Accepting a higher fee or a quote: pay only the difference, through the same payment step */
+    document.querySelector("[data-accept]")?.addEventListener("click", e => {
+      const diff = +e.currentTarget.dataset.accept, newTotal = +e.currentTarget.dataset.new, box = $("diff-pay");
+      e.currentTarget.disabled = true;
+      /* Signed out: sign in first and come back here, nothing is paid yet */
+      if (!LS.signedIn()) {
+        box.innerHTML = '<p class="mt-12">Sign in to pay ' + F.bdt(diff) + '. You come back to this page after.</p><a class="btn btn-primary mt-12" href="sign-in.html?return=' + encodeURIComponent(location.pathname.split("/").pop() + location.search) + '">Sign in to pay</a>';
+        return;
+      }
+      box.innerHTML = '<div id="diff-form" class="mt-12"></div><div id="diff-msg"></div><button class="btn btn-primary mt-12" type="button" id="diff-go">Pay ' + F.bdt(diff) + '</button>';
+      const pay = payment($("diff-form"), { total: diff, ref });
+      $("diff-go").addEventListener("click", ev => {
+        if (!pay.valid()) return;
+        pay.submit(ev.currentTarget, ok => {
+          if (!ok) { $("diff-msg").innerHTML = failedMessage(diff); return; }
+          total = newTotal;
+          move("waiting", "waiting");
+        });
+      });
+      $("diff-form").querySelector("input")?.focus();
+    });
+    $("auth")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const first = $("auth-true"), second = $("auth-send"), sign = $("auth-name"), error = $("auth-error");
+      const same = v => v.trim().toLowerCase().replace(/\s+/g, " ");
+      const wrong = !first.checked ? [first, "Tick that you have read the details."]
+        : !second.checked ? [second, "Tick the permission to submit."]
+        : same(sign.value) !== same(a.name) ? [sign, "Type your name exactly as written above."] : null;
+      [first, second, sign].forEach(el => el.removeAttribute("aria-invalid"));
+      error.textContent = wrong ? wrong[1] : "";
+      if (wrong) { wrong[0].setAttribute("aria-invalid", "true"); wrong[0].focus(); return; }
+      store.set(authKey, { name: sign.value.trim(), date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" }) });
+      move("delivered", "delivered");
+    });
+  };
+  $("ask").href = "call-back.html?topic=order&ref=" + ref;
+  $("cancel").href = "call-back.html?topic=cancel&ref=" + ref;
+  show(state);
+</script>
+</body>
+</html>

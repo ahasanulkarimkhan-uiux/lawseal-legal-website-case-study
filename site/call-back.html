@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a call-back | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="call-back">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <h1>We will call you back.</h1>
+    <p>Help with using the service, free of charge. The caller does not give legal or tax advice.</p>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <form class="panel narrow" id="form" novalidate>
+    <div class="field"><label for="name">Your name</label><input class="input" id="name" autocomplete="name"></div>
+    <div class="field"><label for="phone">Mobile number</label><input class="input" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label for="time">Best time to call</label><select class="select" id="time"><option>Morning, 10:00 to 13:00</option><option>Afternoon, 14:00 to 17:00</option><option>Evening, 17:00 to 20:00</option></select></div>
+    <div class="field"><label for="about">What it is about (optional)</label><textarea class="textarea" id="about" maxlength="400"></textarea></div>
+    <button class="btn btn-primary" type="submit">Request the call</button>
+  </form>
+  <div class="empty-state narrow" id="done" hidden>
+    <span class="done-mark" aria-hidden="true">&#10003;</span>
+    <h2 tabindex="-1" id="done-title">Request received</h2>
+    <p id="done-text"></p>
+    <a class="btn btn-secondary" href="index.html">Back to Home</a>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { params, validate, isPhone } = LS;
+  const $ = id => document.getElementById(id);
+  const ref = /^LS-[BD]\d{4}$/.test(params.get("ref") || "") ? params.get("ref") : "";
+  const topics = { listing: "A question about listing as a professional.", cancel: "I want to cancel " + (ref || "an order. My reference is LS-"), order: "A question about " + (ref || "my order") + ". ", complaint: "I want to make a complaint about " };
+  if (topics[params.get("topic")]) $("about").value = topics[params.get("topic")];
+  /* A signed-in person does not type their details again */
+  const user = LS.signedIn() || {};
+  $("name").value = user.name || ""; $("phone").value = user.phone || "";
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validate([[$("name"), v => v.length > 1, "Enter your name."], [$("phone"), isPhone, "Enter an 11-digit mobile number."]])) return;
+    $("done-text").textContent = "We will call " + $("phone").value.trim() + ". You chose: " + $("time").value.toLowerCase() + ".";
+    $("form").hidden = true; $("done").hidden = false; $("done-title").focus();
+  });
+</script>
+</body>
+</html>

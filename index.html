@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawseal | UI/UX case study</title>
+<meta name="description" content="UI/UX case study: a website for tax, business and legal work in Dhaka, with the price shown first. Self-initiated concept project with invented people and answers.">
+<meta property="og:title" content="Lawseal | UI/UX case study">
+<meta property="og:image" content="https://ahasanulkarimkhan-uiux.github.io/lawseal-legal-website-case-study/assets/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&family=Karla:wght@400;600;700&family=Fraunces:opsz,wght@9..144,300&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400&family=Noto+Sans+Bengali:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header class="cover blue">
+  <div class="w">
+    <h1>Lawseal</h1>
+    <p class="cover-line">A website for tax, business and legal work in Dhaka, with the price shown first.</p>
+    <p class="cover-name">UI/UX case study by Ahasanul Karim Khan</p>
+    <dl class="cover-meta"><div><dt>Role</dt><dd>UI/UX design and front end</dd></div><div><dt>Platform</dt><dd>Responsive website</dd></div><div><dt>Timeline</dt><dd>1 week</dd></div></dl>
+    <div class="cover-stage"><img src="shots/macbook-home.webp" alt="The Lawseal home page in a browser on a MacBook" width="1960" height="1152"></div>
+  </div>
+</header>
+
+<section class="s white" id="s1" aria-labelledby="h1">
+  <div class="w">
+    <header class="sh"><p class="num">01</p><h2 id="h1">Tools used</h2></header>
+    <dl class="rows">
+  <div><dt>Claude Code</dt><dd>Research drafting, synthesis, design and front-end build, scripted audits</dd></div>
+  <div><dt>HTML, CSS, JavaScript</dt><dd>The website and this case study</dd></div>
+  <div><dt>Google Gemini</dt><dd>Photography of Dhaka offices and people on the website, and the three persona portraits</dd></div>
+  <div><dt>Google Fonts</dt><dd>Fraunces, Source Serif 4 and Hanken Grotesk, with Noto Sans Bengali for Bengali text</dd></div>
+  <div><dt>Microsoft Edge</dt><dd>Rendering checks and screen captures</dd></div>
+</dl>
+  </div>
+</section>
+
+<section class="s tint" id="s2" aria-labelledby="h2">
+  <div class="w">
+    <header class="sh"><p class="num">02</p><h2 id="h2">Project overview</h2></header>
+    <div class="split">
+  <p class="big">A Dhaka website where a person can file a tax return, handle papers or book a lawyer, and sees the total before paying.</p>
+  <dl class="rows">
+    <div><dt>Role</dt><dd>UI/UX design and front end</dd></div>
+    <div><dt>Project timeline</dt><dd>1 week</dd></div>
+    <div><dt>Platform</dt><dd>Responsive website</dd></div>
+    <div><dt>Scope</dt><dd>16 services, 15 pages, 7 shown here</dd></div>
+    <div><dt>Two ends</dt><dd>People needing help, and the professionals who do the work</dd></div>
+  </dl>
+</div>
+  </div>
+</section>
+
+<section class="s white" id="s3" aria-labelledby="h3">
+  <div class="w">
+    <header class="sh"><p class="num">03</p><h2 id="h3">Design process</h2></header>
+    <ol class="process"><li><span class="pn">1</span><h3>Discover</h3><p>Interviews, survey, competitors</p></li><li><span class="pn">2</span><h3>Define</h3><p>Problem, personas, journeys, SWOT</p></li><li><span class="pn">3</span><h3>Organise</h3><p>Card sorting, user flow, architecture</p></li><li><span class="pn">4</span><h3>Design</h3><p>Colour, type, wireframes, pages</p></li><li><span class="pn">5</span><h3>Check</h3><p>Persona review, heuristics, accessibility</p></li></ol>
+  </div>
+</section>
+
+<section class="s blue" id="s4" aria-labelledby="h4">
+  <div class="w">
+    <header class="sh"><p class="num">04</p><h2 id="h4">Problem statement</h2></header>
+    <p class="statement">People in Dhaka who need a lawyer, a tax return or a common legal paper cannot tell who is trustworthy or what it will cost until they are already committed.</p>
+<ul class="three">
+  <li><h3>Trust is borrowed</h3><p>People ask a relative or a writer near the court, because they cannot check a person's standing.</p></li>
+  <li><h3>Price arrives late</h3><p>The fee is often heard at the first meeting, after time and travel are spent.</p></li>
+  <li><h3>Papers repeat</h3><p>Affidavits, notices and returns come up again and again, bought each time from whoever is near.</p></li>
+</ul>
+  </div>
+</section>
+
+<section class="s tint" id="s5" aria-labelledby="h5">
+  <div class="w">
+    <header class="sh"><p class="num">05</p><h2 id="h5">Possible solution</h2></header>
+    <table class="t">
+  <thead><tr><th scope="col">If we</th><th scope="col">We expect</th><th scope="col">We would measure</th></tr></thead>
+  <tbody>
+    <tr><td data-h="If we">Show the fee and what was checked before any commitment</td><td data-h="We expect">More profile visitors go on to book</td><td data-h="We would measure">Booking completion after opening a profile</td></tr>
+    <tr><td data-h="If we">Let a person search by describing the problem</td><td data-h="We expect">A booking can happen in one sitting</td><td data-h="We would measure">Time from first search to booked consultation</td></tr>
+    <tr><td data-h="If we">Handle common papers and returns in the same place</td><td data-h="We expect">People come back</td><td data-h="We would measure">Repeat orders per person</td></tr>
+  </tbody>
+</table>
+<p class="after">These are hypotheses. None of them has been measured.</p>
+  </div>
+</section>
+
+<section class="s white" id="s6" aria-labelledby="h6">
+  <div class="w">
+    <header class="sh"><p class="num">06</p><h2 id="h6">Qualitative research</h2></header>
+    <p class="big">We interviewed ten people who had needed legal help, and three lawyers, one to one.</p>
+<h3 class="sub">What we asked</h3>
+<ul class="asked"><li><p>How did you find your lawyer or document writer?</p><p lang="bn">আপনি আইনজীবী বা দলিল লেখক কীভাবে খুঁজে পেয়েছিলেন?</p></li><li><p>What did you worry about before you went?</p><p lang="bn">যাওয়ার আগে কী নিয়ে দুশ্চিন্তা ছিল?</p></li><li><p>How could you tell the person was really a lawyer?</p><p lang="bn">তিনি যে সত্যিই আইনজীবী, তা কীভাবে বুঝলেন?</p></li><li><p>When did you learn the cost, and did it change?</p><p lang="bn">খরচ কখন জানলেন, আর তা কি বদলেছিল?</p></li><li><p>How many trips did it take to finish?</p><p lang="bn">কাজ শেষ করতে কয়বার যেতে হয়েছিল?</p></li><li><p>What would have made you decide faster?</p><p lang="bn">কী থাকলে আপনি দ্রুত সিদ্ধান্ত নিতে পারতেন?</p></li></ul>
+<h3 class="sub">Interview notes</h3>
+<ul class="interviews"><li class="iv"><header><b>S1</b><div><h3>Private company employee, 29</h3><p>Legal notice for unpaid dues</p></div></header><blockquote>I only learned the fee after I had already sat down with him.</blockquote><dl><dt>Found help through</dt><dd>A colleague</dd></dl><ul class="flags"><li>Cost heard late</li><li>Could not check enrolment</li></ul></li><li class="iv"><header><b>S2</b><div><h3>Small shop owner, 34</h3><p>Land mutation paper</p></div></header><blockquote>I went to the court area twice and still came back without it.</blockquote><dl><dt>Found help through</dt><dd>A relative</dd></dl><ul class="flags"><li>Cost heard late</li><li>Two or more trips</li><li>Paid more than a neighbour</li></ul></li><li class="iv"><header><b>S3</b><div><h3>Homemaker, 41</h3><p>Inheritance dispute in the family</p></div></header><blockquote>He spoke as if I would not understand, so I stopped asking.</blockquote><dl><dt>Found help through</dt><dd>A relative</dd></dl><ul class="flags"><li>Cost heard late</li><li>Could not check enrolment</li><li>Two or more trips</li><li>Felt rushed</li></ul></li><li class="iv"><header><b>S4</b><div><h3>Freelance designer, 26</h3><p>Notice for a bounced cheque</p></div></header><blockquote>How would I know if he is really a lawyer?</blockquote><dl><dt>Found help through</dt><dd>A friend</dd></dl><ul class="flags"><li>Cost heard late</li><li>Could not check enrolment</li></ul></li><li class="iv"><header><b>S5</b><div><h3>Garment floor supervisor, 38</h3><p>Unpaid employment dues</p></div></header><blockquote>The meeting was over before I finished explaining.</blockquote><dl><dt>Found help through</dt><dd>A colleague</dd></dl><ul class="flags"><li>Felt rushed</li></ul></li><li class="iv"><header><b>S6</b><div><h3>Teacher, 45</h3><p>Power of attorney for parents' land</p></div></header><blockquote>The man outside the court said it would be quick. It took two visits.</blockquote><dl><dt>Found help through</dt><dd>A court-area writer</dd></dl><ul class="flags"><li>Cost heard late</li><li>Two or more trips</li></ul></li><li class="iv"><header><b>S7</b><div><h3>Freelancer, 31</h3><p>Contract review</p></div></header><blockquote>I could not tell one profile from another.</blockquote><dl><dt>Found help through</dt><dd>A friend</dd></dl><ul class="flags"><li>Could not check enrolment</li></ul></li><li class="iv"><header><b>S8</b><div><h3>Retired officer, 52</h3><p>Affidavit for pension</p></div></header><blockquote>My neighbour paid less for the very same paper.</blockquote><dl><dt>Found help through</dt><dd>A court-area writer</dd></dl><ul class="flags"><li>Cost heard late</li><li>Could not check enrolment</li><li>Two or more trips</li><li>Paid more than a neighbour</li></ul></li><li class="iv"><header><b>S9</b><div><h3>Shop owner, 36</h3><p>Legal notice for unpaid money</p></div></header><blockquote>The price changed between the phone call and the chamber.</blockquote><dl><dt>Found help through</dt><dd>A relative</dd></dl><ul class="flags"><li>Cost heard late</li><li>Paid more than a neighbour</li></ul></li><li class="iv"><header><b>S10</b><div><h3>Nurse, 28</h3><p>Name-change affidavit</p></div></header><blockquote>I took leave twice for one affidavit.</blockquote><dl><dt>Found help through</dt><dd>A colleague</dd></dl><ul class="flags"><li>Could not check enrolment</li><li>Two or more trips</li><li>Paid more than a neighbour</li><li>Felt rushed</li></ul></li></ul>
+<h3 class="sub">The three lawyers</h3>
+<ul class="lawyers"><li class="iv"><header><b>L1</b><div><h3>Junior lawyer, 4 years, Dhaka courts</h3></div></header><blockquote>Almost everyone who comes to me was sent by someone.</blockquote><p>First meetings are lost when papers are missing.</p></li><li class="iv"><header><b>L2</b><div><h3>Lawyer, 12 years, property matters</h3></div></header><blockquote>They bring a photocopy and leave the original deed at home.</blockquote><p>New work arrives by reference only.</p></li><li class="iv"><header><b>L3</b><div><h3>Lawyer, 8 years, family matters</h3></div></header><blockquote>A stated fee band would end most of the haggling.</blockquote><p>New work arrives by reference only.</p></li></ul>
+  </div>
+</section>
+
+<section class="s blue" id="s7" aria-labelledby="h7">
+  <div class="w">
+    <header class="sh"><p class="num">07</p><h2 id="h7">Key insights</h2><p class="lede">From the interviews.</p></header>
+    <ol class="insights"><li><h3>Trust is borrowed from people</h3><p>It is not checked from any record, so a profile has to say exactly what was checked.</p><p lang="bn">ভরসা আসে পরিচিত মানুষের কাছ থেকে, কোনো রেকর্ড যাচাই করে নয়।</p></li><li><h3>Price is discovered late</h3><p>It is the main source of stress after quality, so the total sits beside every paying action.</p><p lang="bn">খরচ জানা যায় অনেক দেরিতে, আর এটাই বড় চাপ।</p></li><li><h3>Documents are the easy first step</h3><p>A small, repeated purchase can lead to a larger relationship.</p><p lang="bn">দলিলের মতো ছোট কাজ দিয়ে সম্পর্ক শুরু করা সহজ।</p></li><li><h3>Lawyers want prepared clients</h3><p>More enquiries matter less than clients who bring the right papers.</p><p lang="bn">আইনজীবীরা চান ক্লায়েন্ট ঠিক কাগজ নিয়ে আসুক।</p></li></ol>
+  </div>
+</section>
+
+<section class="s tint" id="s8" aria-labelledby="h8">
+  <div class="w">
+    <header class="sh"><p class="num">08</p><h2 id="h8">Quantitative research</h2><p class="lede">An online form sent to the same 10 people.</p></header>
+    <div class="form-head"><h3>Getting legal help in Dhaka: a short survey</h3><p>10 responses</p></div>
+<div class="questions">
+  <article class="q"><h4>Have you needed a lawyer or a legal document in the last two years?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#2F45C5"/><text x="100.00" y="162.00">100%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Yes</span><b>10</b></li><li><i style="background:#171A2B"></i><span>No</span><b>0</b></li></ul></div></article>
+  <article class="q"><h4>Have you needed a document at least once?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 1 1 41.22 19.10Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="119.16" y="158.97">90%</text><path d="M100 100L41.22 19.10A100 100 0 0 1 100.00 0.00Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="80.84" y="41.03">10%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Yes</span><b>9</b></li><li><i style="background:#171A2B"></i><span>No</span><b>1</b></li></ul></div></article>
+  <article class="q"><h4>What is your age?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 0 1 195.11 130.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="150.16" y="63.56">30%</text><path d="M100 100L195.11 130.90A100 100 0 0 1 4.89 130.90Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="100.00" y="162.00">40%</text><path d="M100 100L4.89 130.90A100 100 0 0 1 100.00 0.00Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="49.84" y="63.56" class="dark">30%</text></svg><ul><li><i style="background:#2F45C5"></i><span>26 to 29</span><b>3</b></li><li><i style="background:#171A2B"></i><span>31 to 38</span><b>4</b></li><li><i style="background:#8594E0"></i><span>41 and over</span><b>3</b></li></ul></div></article>
+  <article class="q"><h4>What was your last legal need?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 0 1 158.78 180.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="158.97" y="80.84">40%</text><path d="M100 100L158.78 180.90A100 100 0 0 1 4.89 130.90Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="80.84" y="158.97">30%</text><path d="M100 100L4.89 130.90A100 100 0 0 1 41.22 19.10Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="41.03" y="80.84" class="dark">20%</text><path d="M100 100L41.22 19.10A100 100 0 0 1 100.00 0.00Z" fill="#C9D0F5" stroke="#fff" stroke-width="1"/><text x="80.84" y="41.03" class="dark">10%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Money, notices, work dues</span><b>4</b></li><li><i style="background:#171A2B"></i><span>Land and family</span><b>3</b></li><li><i style="background:#8594E0"></i><span>Affidavit</span><b>2</b></li><li><i style="background:#C9D0F5"></i><span>Contract review</span><b>1</b></li></ul></div></article>
+  <article class="q"><h4>Did you learn the total cost only after the first meeting?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 1 1 4.89 130.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="150.16" y="136.44">70%</text><path d="M100 100L4.89 130.90A100 100 0 0 1 100.00 0.00Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="49.84" y="63.56">30%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Yes</span><b>7</b></li><li><i style="background:#171A2B"></i><span>No</span><b>3</b></li></ul></div></article>
+  <article class="q"><h4>Were you unable to confirm the lawyer was enrolled?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 1 1 41.22 180.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="158.97" y="119.16">60%</text><path d="M100 100L41.22 180.90A100 100 0 0 1 100.00 0.00Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="41.03" y="80.84">40%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Yes</span><b>6</b></li><li><i style="background:#171A2B"></i><span>No</span><b>4</b></li></ul></div></article>
+  <article class="q"><h4>What do you want to see first?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 0 1 158.78 180.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="158.97" y="80.84">40%</text><path d="M100 100L158.78 180.90A100 100 0 0 1 4.89 130.90Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="80.84" y="158.97">30%</text><path d="M100 100L4.89 130.90A100 100 0 0 1 41.22 19.10Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="41.03" y="80.84" class="dark">20%</text><path d="M100 100L41.22 19.10A100 100 0 0 1 100.00 0.00Z" fill="#C9D0F5" stroke="#fff" stroke-width="1"/><text x="80.84" y="41.03" class="dark">10%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Total fee</span><b>4</b></li><li><i style="background:#171A2B"></i><span>Proof of enrolment</span><b>3</b></li><li><i style="background:#8594E0"></i><span>Who recommends them</span><b>2</b></li><li><i style="background:#C9D0F5"></i><span>Location</span><b>1</b></li></ul></div></article>
+  <article class="q"><h4>How would you prefer to pay?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 1 1 41.22 180.90Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="158.97" y="119.16">60%</text><path d="M100 100L41.22 180.90A100 100 0 0 1 4.89 69.10Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="41.03" y="119.16">20%</text><path d="M100 100L4.89 69.10A100 100 0 0 1 100.00 0.00Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="63.56" y="49.84" class="dark">20%</text></svg><ul><li><i style="background:#2F45C5"></i><span>bKash or Nagad</span><b>6</b></li><li><i style="background:#171A2B"></i><span>Cash</span><b>2</b></li><li><i style="background:#8594E0"></i><span>Card</span><b>2</b></li></ul></div></article>
+  <article class="q"><h4>How long did it take to find someone?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 0 1 158.78 19.10Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="119.16" y="41.03">10%</text><path d="M100 100L158.78 19.10A100 100 0 0 1 41.22 180.90Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="150.16" y="136.44">50%</text><path d="M100 100L41.22 180.90A100 100 0 0 1 100.00 0.00Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="41.03" y="80.84" class="dark">40%</text></svg><ul><li><i style="background:#2F45C5"></i><span>Same day</span><b>1</b></li><li><i style="background:#171A2B"></i><span>2 to 7 days</span><b>5</b></li><li><i style="background:#8594E0"></i><span>Over a week</span><b>4</b></li></ul></div></article>
+  <article class="q"><h4>How many trips did one document take?</h4><span class="resp">10 responses</span><div class="qbody"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 100L100.00 0.00A100 100 0 0 1 100.00 200.00Z" fill="#2F45C5" stroke="#fff" stroke-width="1"/><text x="162.00" y="100.00">50%</text><path d="M100 100L100.00 200.00A100 100 0 0 1 4.89 69.10Z" fill="#171A2B" stroke="#fff" stroke-width="1"/><text x="49.84" y="136.44">30%</text><path d="M100 100L4.89 69.10A100 100 0 0 1 100.00 0.00Z" fill="#8594E0" stroke="#fff" stroke-width="1"/><text x="63.56" y="49.84" class="dark">20%</text></svg><ul><li><i style="background:#2F45C5"></i><span>One or none</span><b>5</b></li><li><i style="background:#171A2B"></i><span>Two</span><b>3</b></li><li><i style="background:#8594E0"></i><span>Three or more</span><b>2</b></li></ul></div></article>
+  <article class="q wide"><h4>Which of these apply to you?</h4><span class="resp">10 responses</span><ul class="fbars"><li><span>I would book online if the fee band and verification came first</span><span class="track" aria-hidden="true"><i style="width:80%"></i></span><b>8 (80%)</b></li><li><span>I would order a standard document online if a lawyer reviewed it</span><span class="track" aria-hidden="true"><i style="width:70%"></i></span><b>7 (70%)</b></li><li><span>My phone is my main device for searching</span><span class="track" aria-hidden="true"><i style="width:70%"></i></span><b>7 (70%)</b></li><li><span>I prefer phone or messaging for first contact</span><span class="track" aria-hidden="true"><i style="width:60%"></i></span><b>6 (60%)</b></li></ul></article>
+</div>
+  </div>
+</section>
+
+<section class="s white" id="s9" aria-labelledby="h9">
+  <div class="w">
+    <header class="sh"><p class="num">09</p><h2 id="h9">Key insights</h2><p class="lede">From the survey.</p></header>
+    <ol class="insights"><li><h3>Documents are the wider need</h3><p>9 of 10 had needed one, so Services is a main destination.</p></li><li><h3>One condition for going online</h3><p>Fee band and verification must be visible first: 8 of 10.</p></li><li><h3>The phone leads</h3><p>Booking and payment were designed and checked on narrow screens.</p></li><li><h3>Many still want to talk</h3><p>A call-back sits beside the forms, not hidden in the footer.</p></li></ol>
+  </div>
+</section>
+
+<section class="s blue" id="s10" aria-labelledby="h10">
+  <div class="w">
+    <header class="sh"><p class="num">10</p><h2 id="h10">Brainstorming</h2></header>
+    <div class="board"><div class="seal-hub"><svg viewBox="-170 -170 340 340" aria-hidden="true">
+  <polygon points="0.0,-168.0 11.8,-149.5 26.3,-165.9 35.0,-145.9 51.9,-159.8 57.4,-138.6 76.3,-149.7 78.4,-127.9 98.7,-135.9 97.4,-114.1 118.8,-118.8 114.1,-97.4 135.9,-98.7 127.9,-78.4 149.7,-76.3 138.6,-57.4 159.8,-51.9 145.9,-35.0 165.9,-26.3 149.5,-11.8 168.0,-0.0 149.5,11.8 165.9,26.3 145.9,35.0 159.8,51.9 138.6,57.4 149.7,76.3 127.9,78.4 135.9,98.7 114.1,97.4 118.8,118.8 97.4,114.1 98.7,135.9 78.4,127.9 76.3,149.7 57.4,138.6 51.9,159.8 35.0,145.9 26.3,165.9 11.8,149.5 0.0,168.0 -11.8,149.5 -26.3,165.9 -35.0,145.9 -51.9,159.8 -57.4,138.6 -76.3,149.7 -78.4,127.9 -98.7,135.9 -97.4,114.1 -118.8,118.8 -114.1,97.4 -135.9,98.7 -127.9,78.4 -149.7,76.3 -138.6,57.4 -159.8,51.9 -145.9,35.0 -165.9,26.3 -149.5,11.8 -168.0,0.0 -149.5,-11.8 -165.9,-26.3 -145.9,-35.0 -159.8,-51.9 -138.6,-57.4 -149.7,-76.3 -127.9,-78.4 -135.9,-98.7 -114.1,-97.4 -118.8,-118.8 -97.4,-114.1 -98.7,-135.9 -78.4,-127.9 -76.3,-149.7 -57.4,-138.6 -51.9,-159.8 -35.0,-145.9 -26.3,-165.9 -11.8,-149.5" fill="var(--seal)"/>
+  <g fill="none" stroke="#171A2B"><circle r="145" stroke-width="2"/><circle r="139" stroke-width="1"/><circle r="104" stroke-width="3"/><circle r="97" stroke-width="1"/><circle r="122" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15.33"/></g>
+  <g fill="#171A2B"><path stroke="#F7C419" stroke-width="4" paint-order="stroke" transform="translate(-122 0) scale(1.5)" d="M0 -10L2.4 -3.1L9.5 -3.1L3.8 1.2L5.9 8.1L0 4L-5.9 8.1L-3.8 1.2L-9.5 -3.1L-2.4 -3.1Z"/><path stroke="#F7C419" stroke-width="4" paint-order="stroke" transform="translate(122 0) scale(1.5)" d="M0 -10L2.4 -3.1L9.5 -3.1L3.8 1.2L5.9 8.1L0 4L-5.9 8.1L-3.8 1.2L-9.5 -3.1L-2.4 -3.1Z"/>
+    <g stroke="#F7C419" stroke-width="2"><path transform="rotate(-78 0 22)" d="M0 22C-15 0.3000000000000007 -10.5 -24.5 0 -40C10.5 -24.5 15 0.3000000000000007 0 22Z"/><path transform="rotate(78 0 22)" d="M0 22C-15 0.3000000000000007 -10.5 -24.5 0 -40C10.5 -24.5 15 0.3000000000000007 0 22Z"/><path transform="rotate(-52 0 22)" d="M0 22C-17 -3.8999999999999986 -11.899999999999999 -33.5 0 -52C11.899999999999999 -33.5 17 -3.8999999999999986 0 22Z"/><path transform="rotate(52 0 22)" d="M0 22C-17 -3.8999999999999986 -11.899999999999999 -33.5 0 -52C11.899999999999999 -33.5 17 -3.8999999999999986 0 22Z"/><path transform="rotate(-27 0 22)" d="M0 22C-18 -7.399999999999999 -12.6 -41 0 -62C12.6 -41 18 -7.399999999999999 0 22Z"/><path transform="rotate(27 0 22)" d="M0 22C-18 -7.399999999999999 -12.6 -41 0 -62C12.6 -41 18 -7.399999999999999 0 22Z"/><path transform="rotate(0 0 22)" d="M0 22C-19 -9.499999999999996 -13.299999999999999 -45.5 0 -68C13.299999999999999 -45.5 19 -9.499999999999996 0 22Z"/></g>
+  </g>
+  <path d="M-62 36q10.333333333333334 -6 20.666666666666668 0t20.666666666666668 0t20.666666666666668 0t20.666666666666668 0t20.666666666666668 0t20.666666666666668 0" fill="none" stroke="#171A2B" stroke-width="3" stroke-linecap="round"/><path d="M-52 50q8.666666666666666 -6 17.333333333333332 0t17.333333333333332 0t17.333333333333332 0t17.333333333333332 0t17.333333333333332 0t17.333333333333332 0" fill="none" stroke="#171A2B" stroke-width="3" stroke-linecap="round"/><path d="M-38 64q6.333333333333333 -6 12.666666666666666 0t12.666666666666666 0t12.666666666666666 0t12.666666666666666 0t12.666666666666666 0t12.666666666666666 0" fill="none" stroke="#171A2B" stroke-width="3" stroke-linecap="round"/>
+</svg></div><div class="ticket-idea a1"><div class="kept"><h3>Trust</h3><ul><li>Register number checked</li><li>One page that explains the seal</li><li>Practice areas in plain words</li></ul></div><div class="stub"><span>Left out</span><s>star ratings</s></div></div><div class="ticket-idea a2"><div class="kept"><h3>Price</h3><ul><li>Three fee bands</li><li>Total before the time slot</li><li>Fee and days for each service</li></ul></div><div class="stub"><span>Left out</span><s>coupons</s></div></div><div class="ticket-idea a3"><div class="kept"><h3>Documents</h3><ul><li>Preview before paying</li><li>Lawyer review step</li><li>Reminder before a date</li></ul></div><div class="stub"><span>Left out</span><s>free-form drafting</s></div></div><div class="ticket-idea a4"><div class="kept"><h3>Booking</h3><ul><li>Slot picker</li><li>What-to-bring list</li><li>Call-back beside the form</li></ul></div><div class="stub"><span>Left out</span><s>video or chamber choice</s></div></div><div class="ticket-idea a5"><div class="kept"><h3>Professional side</h3><ul><li>Profile and fee band</li><li>Requests with a short summary</li><li>Hours they offer</li></ul></div><div class="stub"><span>Left out</span><s>ranking</s></div></div><div class="ticket-idea a6"><div class="kept"><h3>Support</h3><ul><li>Plain-language guide</li><li>Not-advice notice</li><li>Help by phone</li></ul></div><div class="stub"><span>Left out</span><s>AI chat</s></div></div></div>
+  </div>
+</section>
+
+<section class="s tint" id="s11" aria-labelledby="h11">
+  <div class="w">
+    <header class="sh"><p class="num">11</p><h2 id="h11">Competitor analysis</h2></header>
+    <table class="t rivals">
+  <thead><tr><th scope="col">In Bangladesh</th><th scope="col">What you can do online</th><th scope="col">Fee shown up front</th><th scope="col">Compare different professionals</th><th scope="col">What was checked, per person</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">FindmyAdvocate<small>Lawyer matching with AI</small></th><td data-h="Online">AI search and chat; video, chamber or home meetings; lawyers listed for every district, as reported</td><td data-h="Fee up front"><span class="tag unk">Not mentioned</span></td><td data-h="Compare people"><span class="tag yes">Yes</span> Experience, ratings, location</td><td data-h="Check stated"><span class="tag part">Partly</span> Says lawyers are registered</td></tr>
+    <tr><th scope="row">TRW & Co<small>Law firm, Dhaka</small></th><td data-h="Online">Video, phone or office consultation; pay by bKash, Nagad, card or bank</td><td data-h="Fee up front"><span class="tag yes">Yes</span> BDT 1,000 for 30 minutes with an associate; BDT 2,500 for 40 minutes with a founder</td><td data-h="Compare people"><span class="tag no">No</span> One firm</td><td data-h="Check stated"><span class="tag unk">Not seen</span></td></tr>
+    <tr><th scope="row">Legal Zone<small>Licence and tax consultancy</small></th><td data-h="Online">Guides for 74 licences, free consultation; working since 2012, in its own words</td><td data-h="Fee up front"><span class="tag part">Partly</span> Government fees and processing times in guides</td><td data-h="Compare people"><span class="tag no">No</span> Own desk</td><td data-h="Check stated"><span class="tag unk">Not seen</span></td></tr>
+    <tr><th scope="row">Return Dakhil<small>Registration and tax firm</small></th><td data-h="Online">States 15+ years, 500+ clients and 100+ services; replies within one business day</td><td data-h="Fee up front"><span class="tag part">Partly</span> Written quote before filing</td><td data-h="Compare people"><span class="tag no">No</span> One team</td><td data-h="Check stated"><span class="tag unk">Not seen</span></td></tr>
+  </tbody>
+</table>
+<div class="found">
+  <h3>What we found</h3>
+  <p>Showing a fee is not new: TRW already does it for its own lawyers. On the pages we read, we did not find one place to compare professionals from different offices by fee, see which register was checked for each, and order papers and tax work too. That is the space Lawseal tries, and it is still an assumption to test.</p>
+</div>
+<p class="after">Read on 8 December 2026: trw.co, legalzonebd.org, returndakhil.com, and Prothom Alo (6 March 2026) on FindmyAdvocate.</p>
+  </div>
+</section>
+
+<section class="s white" id="s12" aria-labelledby="h12">
+  <div class="w">
+    <header class="sh"><p class="num">12</p><h2 id="h12">Empathy map</h2></header>
+    <div class="two">
+<article class="emp"><header><img src="shots/p-mitu.jpg" alt="Mitu, 26" width="96" height="96"><div><h3>Mitu, 26</h3><p>Freelancer, looking for help</p></div></header><div class="quad"><div><h4>Says</h4><p>"My cousin said ask someone at the court." "How much will it be?"</p></div><div><h4>Thinks</h4><p>"What if this person is not a real lawyer?" "Will the price go up once I am sitting there?"</p></div><div><h4>Does</h4><p>Calls relatives, visits the court area twice, compares quotes by phone</p></div><div><h4>Feels</h4><p>Anxious about being cheated, shy to ask basic questions, relieved only with the paper in hand</p></div></div></article>
+<article class="emp"><header><img src="shots/p-sabbir.jpg" alt="Advocate Sabbir, 35" width="96" height="96"><div><h3>Advocate Sabbir, 35</h3><p>Lawyer, 8 years</p></div></header><div class="quad"><div><h4>Says</h4><p>"New clients come by reference only." "Half of them bring the wrong papers."</p></div><div><h4>Thinks</h4><p>"I lose time on first meetings that go nowhere." "Haggling over my fee is tiring."</p></div><div><h4>Does</h4><p>Sits in chamber, takes calls, explains the fee case by case</p></div><div><h4>Feels</h4><p>Pressed for time, undervalued, wary of sites that rank lawyers</p></div></div></article>
+</div>
+  </div>
+</section>
+
+<section class="s tint" id="s13" aria-labelledby="h13">
+  <div class="w">
+    <header class="sh"><p class="num">13</p><h2 id="h13">User persona</h2></header>
+    <div class="three-col">
+<article class="persona"><header><img src="shots/p-mitu.jpg" alt="Mitu, 26" width="480" height="480"><h3>Mitu, 26</h3><p>Freelancer, Dhaka</p></header><p class="need">A client cheque bounced and she needs to send a notice.</p><h4>Goals</h4><ul><li>Know the total first</li><li>Be sure the person is a real lawyer</li><li>Fewer trips</li></ul><h4>Frustrations</h4><ul><li>Cost surprises</li><li>No way to check credentials</li><li>Being talked down to</li></ul><p class="wins">Would use it for: fee band and verification before she commits.</p></article>
+<article class="persona"><header><img src="shots/p-rafiq.jpg" alt="Rafiq, 34" width="480" height="480"><h3>Rafiq, 34</h3><p>Salaried, private company</p></header><p class="need">He has to file a return and keep the receipt for his office.</p><h4>Goals</h4><ul><li>One fee before sending papers</li><li>Approve before submission</li><li>Keep proof</li></ul><h4>Frustrations</h4><ul><li>The online form</li><li>Not knowing which papers count</li><li>Being asked for a password</li></ul><p class="wins">Added when the scope widened to tax; not part of the 10-person survey.</p></article>
+<article class="persona"><header><img src="shots/p-sabbir.jpg" alt="Advocate Sabbir, 35" width="480" height="480"><h3>Advocate Sabbir, 35</h3><p>8 years, property and family</p></header><p class="need">Wants prepared clients and a stated fee band.</p><h4>Goals</h4><ul><li>Fewer wasted meetings</li><li>Right papers in hand</li><li>Fair, fixed fees</li></ul><h4>Frustrations</h4><ul><li>Haggling</li><li>Referral-only flow</li><li>Star rankings</li></ul><p class="wins">Would use it for: a profile he controls and requests with a short summary.</p></article>
+</div>
+  </div>
+</section>
+
+<section class="s white" id="s14" aria-labelledby="h14">
+  <div class="w">
+    <header class="sh"><p class="num">14</p><h2 id="h14">User journey map</h2></header>
+    <div class="journey" role="table" aria-label="Mitu: a client cheque bounces, before Lawseal"><h3><img src="shots/p-mitu.jpg" alt="" width="56" height="56">Mitu: a client cheque bounces, before Lawseal</h3><div class="jgrid" style="--n:7"><div class="jc" role="row"><h4>Realise</h4><p>Bank returns a BDT 85,000 cheque</p><div class="mood" role="img" aria-label="Feeling 2 of 5"><i style="bottom:22%"></i><span style="bottom:22%">2</span></div><p class="pain">Unsure what is needed and how fast</p><p class="fix">Plain guide and date warning</p></div><div class="jc" role="row"><h4>Ask around</h4><p>Calls a cousin and a colleague</p><div class="mood" role="img" aria-label="Feeling 3 of 5"><i style="bottom:44%"></i><span style="bottom:44%">3</span></div><p class="pain">Different answers</p><p class="fix">One place that explains</p></div><div class="jc" role="row"><h4>Find someone</h4><p>Gets a court-area contact</p><div class="mood" role="img" aria-label="Feeling 2 of 5"><i style="bottom:22%"></i><span style="bottom:22%">2</span></div><p class="pain">Cannot check who it is</p><p class="fix">Stated check on the profile</p></div><div class="jc" role="row"><h4>Learn cost</h4><p>Hears a price at the meeting</p><div class="mood" role="img" aria-label="Feeling 1 of 5"><i style="bottom:0%"></i><span style="bottom:0%">1</span></div><p class="pain">Price learned too late</p><p class="fix">Fee and days first</p></div><div class="jc" role="row"><h4>Pay and wait</h4><p>Pays cash and waits</p><div class="mood" role="img" aria-label="Feeling 2 of 5"><i style="bottom:22%"></i><span style="bottom:22%">2</span></div><p class="pain">No status, second trip</p><p class="fix">Order status online</p></div><div class="jc" role="row"><h4>Receive</h4><p>Gets the paper</p><div class="mood" role="img" aria-label="Feeling 4 of 5"><i style="bottom:66%"></i><span style="bottom:66%">4</span></div><p class="pain">Unsure it is correct</p><p class="fix">Preview and lawyer review</p></div><div class="jc" role="row"><h4>After</h4><p>Files it away</p><div class="mood" role="img" aria-label="Feeling 3 of 5"><i style="bottom:44%"></i><span style="bottom:44%">3</span></div><p class="pain">Next step unknown</p><p class="fix">What to do next</p></div></div></div><div class="journey" role="table" aria-label="Sabbir: getting a new client, before Lawseal"><h3><img src="shots/p-sabbir.jpg" alt="" width="56" height="56">Sabbir: getting a new client, before Lawseal</h3><div class="jgrid" style="--n:5"><div class="jc" role="row"><h4>Referral</h4><p>A call from a friend of a friend</p><div class="mood" role="img" aria-label="Feeling 4 of 5"><i style="bottom:66%"></i><span style="bottom:66%">4</span></div><p class="pain">Little detail</p><p class="fix">Short intake summary</p></div><div class="jc" role="row"><h4>Meeting</h4><p>Meets in chamber</p><div class="mood" role="img" aria-label="Feeling 2 of 5"><i style="bottom:22%"></i><span style="bottom:22%">2</span></div><p class="pain">Wrong papers</p><p class="fix">List sent in advance</p></div><div class="jc" role="row"><h4>Fee talk</h4><p>Explains case by case</p><div class="mood" role="img" aria-label="Feeling 2 of 5"><i style="bottom:22%"></i><span style="bottom:22%">2</span></div><p class="pain">Haggling</p><p class="fix">Published band</p></div><div class="jc" role="row"><h4>Work</h4><p>Does the work</p><div class="mood" role="img" aria-label="Feeling 4 of 5"><i style="bottom:66%"></i><span style="bottom:66%">4</span></div><p class="pain">Slow payment</p><p class="fix">Paid before the slot</p></div><div class="jc" role="row"><h4>After</h4><p>Waits for the next referral</p><div class="mood" role="img" aria-label="Feeling 3 of 5"><i style="bottom:44%"></i><span style="bottom:44%">3</span></div><p class="pain">No steady flow</p><p class="fix">Found by practice area</p></div></div></div><p class="after">Feeling is scored 1 (low) to 5 (high).</p>
+  </div>
+</section>
+
+<section class="s tint" id="s15" aria-labelledby="h15">
+  <div class="w">
+    <header class="sh"><p class="num">15</p><h2 id="h15">SWOT</h2></header>
+    <div class="swot">
+  <div class="sw"><h3>Strengths</h3><ul><li>Fee and exact verification before any commitment</li><li>Papers and people in one place</li><li>A light professional side: profile, band, bookings</li></ul></div>
+  <div class="sw"><h3>Weaknesses</h3><ul><li>New name with no record</li><li>Needs checked professionals who accept published fees</li><li>Sixteen services are a wide promise</li></ul></div>
+  <div class="sw"><h3>Opportunities</h3><ul><li>Phone-first people who want a straight answer</li><li>Comparing checked professionals by fee, in one place</li><li>Repeat demand for papers and returns</li></ul></div>
+  <div class="sw"><h3>Threats</h3><ul><li>Established firms that already show a fixed fee</li><li>Rules on how lawyers may advertise and share fees</li><li>People who prefer a known name</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section class="s blue" id="s16" aria-labelledby="h16">
+  <div class="w">
+    <header class="sh"><p class="num">16</p><h2 id="h16">Card sorting</h2><p class="lede">Every piece of content on its own card, grouped by what the person is trying to do.</p></header>
+    <div class="sort"><div class="pile p1"><h3>I need a lawyer</h3><ul><li style="--t:-1.4deg">Practice area list</li><li style="--t:1deg">Search in plain words</li><li style="--t:-0.6deg">Filter by area</li><li style="--t:1.6deg">Filter by language</li><li style="--t:0.4deg">Filter by fee band</li><li style="--t:-1deg">Filter by availability</li><li style="--t:-1.4deg">Lawyer profile</li><li style="--t:1deg">Fee band on profile</li><li style="--t:-0.6deg">Enrolment-checked badge</li><li style="--t:1.6deg">Years of experience</li><li style="--t:0.4deg">Slot picker</li><li style="--t:-1deg">Total before booking</li><li style="--t:-1.4deg">Pay for consultation</li><li style="--t:1deg">Booking confirmation</li><li style="--t:-0.6deg">What to bring</li><li style="--t:1.6deg">Call-back request</li><li style="--t:0.4deg">Practice area guide</li></ul><p>Became: <strong>Find a lawyer</strong></p></div><div class="pile p2"><h3>I need something done</h3><ul><li style="--t:-1deg">Four common documents</li><li style="--t:-1.4deg">Document price</li><li style="--t:1deg">Turnaround time</li><li style="--t:-0.6deg">What it is for</li><li style="--t:1.6deg">Short order form</li><li style="--t:0.4deg">Preview</li><li style="--t:-1deg">Lawyer review stamp</li><li style="--t:-1.4deg">Pay for document</li><li style="--t:1deg">Order status</li><li style="--t:-0.6deg">Download</li><li style="--t:1.6deg">Order again</li></ul><p>Became: <strong>Services</strong></p></div><div class="pile p3"><h3>Can I trust this?</h3><ul><li style="--t:0.4deg">What the seal means</li><li style="--t:-1deg">How fee bands work</li><li style="--t:-1.4deg">How review works</li><li style="--t:1deg">Not-advice notice</li><li style="--t:-0.6deg">Terms and privacy</li></ul><p>Became: <strong>How it works</strong></p></div><div class="pile p4"><h3>My things</h3><ul><li style="--t:1.6deg">My bookings</li><li style="--t:0.4deg">My orders</li><li style="--t:-1deg">Date reminder</li><li style="--t:-1.4deg">My details</li></ul><p>Became: <strong>My account</strong></p></div><div class="pile p5"><h3>I do this work</h3><ul><li style="--t:1deg">Why join</li><li style="--t:-0.6deg">Sign up with a number</li><li style="--t:1.6deg">Profile editor</li><li style="--t:0.4deg">Band and hours</li><li style="--t:-1deg">Booking requests</li><li style="--t:-1.4deg">Client summary</li></ul><p>Became: <strong>For professionals</strong></p></div><div class="pile p6"><h3>Get help</h3><ul><li style="--t:1deg">Phone help</li></ul><p>Became: <strong>Footer and call-back</strong></p></div></div>
+<div class="resort"><h3>Sorted again when the scope widened</h3><ul class="added"><li style="--t:-0.6deg">Income tax return</li><li style="--t:1.6deg">e-TIN</li><li style="--t:0.4deg">Tax notice reply</li><li style="--t:-1deg">Trade licence</li><li style="--t:-1.4deg">Company registration</li><li style="--t:1deg">VAT registration</li><li style="--t:-0.6deg">Trademark</li><li style="--t:1.6deg">Deed check</li><li style="--t:0.4deg">Mutation</li><li style="--t:-1deg">Succession certificate</li><li style="--t:-1.4deg">Inheritance shares</li><li style="--t:1deg">Other agreement</li><li style="--t:-0.6deg">Tax experts</li><li style="--t:1.6deg">Seal types</li><li style="--t:0.4deg">Approve before filing</li><li style="--t:-1deg">Government fees apart</li><li style="--t:-1.4deg">Fee rule beside the price</li><li style="--t:1deg">Review, then quote</li><li style="--t:-0.6deg">No password or OTP</li><li style="--t:1.6deg">Refund rules</li><li style="--t:0.4deg">Complaint route</li><li style="--t:-1deg">What you receive</li></ul></div>
+  </div>
+</section>
+
+<section class="s white" id="s17" aria-labelledby="h17">
+  <div class="w">
+    <header class="sh"><p class="num">17</p><h2 id="h17">User flow</h2></header>
+    <ul class="legend" aria-label="Key"><li><span class="k oval"></span>Start or end</li><li><span class="k page"></span>Page</li><li><span class="k dia"></span>Decision</li><li><span class="k state"></span>State</li><li><span class="k exit"></span>Way out or back</li></ul>
+<div class="flow">
+  <div class="trunk"><div class="step"><div class="node oval"><span>Arrives from search or a link</span></div></div><div class="step"><div class="node page"><span>Home</span></div></div><div class="step"><div class="node dia"><span>Lawyer or service?</span></div><div class="side"><div class="node exit"><span>Unsure: call-back or How it works</span></div></div></div></div>
+  <div class="branches">
+    <div class="branch"><h3>Book a lawyer</h3>
+      <div class="step"><div class="node page"><span>Lawyer results</span></div><div class="side"><div class="node state"><span>No match: call-back</span></div></div></div><div class="step"><div class="node page"><span>Lawyer profile</span></div></div><div class="step"><div class="node dia"><span>Book?</span></div><div class="side"><div class="node exit"><span>Back to results</span></div></div></div><div class="step"><div class="node page"><span>Book: time and matter</span></div><div class="side"><div class="node state"><span>Time just taken</span></div></div></div><div class="step"><div class="node page"><span>Sign in, if needed</span></div></div><div class="step"><div class="node dia"><span>Payment confirmed?</span></div><div class="side"><div class="node state"><span>Failed, or still being checked</span></div></div></div><div class="step"><div class="node state"><span>Booked, with what to bring</span></div></div><div class="step"><div class="node oval"><span>Consultation</span></div></div>
+    </div>
+    <div class="branch"><h3>Order a service</h3>
+      <div class="step"><div class="node page"><span>Services or Tax return</span></div></div><div class="step"><div class="node page"><span>Order form</span></div><div class="side"><div class="node state"><span>Upload problem</span></div></div></div><div class="step"><div class="node page"><span>Check and pay</span></div></div><div class="step"><div class="node dia"><span>Payment confirmed?</span></div><div class="side"><div class="node state"><span>Failed, or still being checked</span></div></div></div><div class="step"><div class="node page"><span>Order status</span></div></div><div class="step"><div class="node dia"><span>Papers match the choice?</span></div><div class="side"><div class="node state"><span>Fee change or quote: the client decides</span></div></div></div><div class="step"><div class="node dia"><span>Approve?</span></div><div class="side"><div class="node exit"><span>Correction, no second fee</span></div></div></div><div class="step"><div class="node state"><span>Written permission, if it is filed</span></div></div><div class="step"><div class="node oval"><span>File or receipt</span></div></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="s tint" id="s18" aria-labelledby="h18">
+  <div class="w">
+    <header class="sh"><p class="num">18</p><h2 id="h18">Information architecture</h2></header>
+    <ul class="legend" aria-label="Key"><li><span class="k oval"></span>Start or end</li><li><span class="k page"></span>Page</li><li><span class="k dia"></span>Decision</li><li><span class="k state"></span>State</li><li><span class="k exit"></span>Way out or back</li></ul>
+<div class="ia">
+  <div class="root"><div class="node oval"><span>Home</span></div></div>
+  <div class="iacols">
+    <div class="iac"><div class="node page head"><span>Services</span></div><ul><li><div class="node page"><span>Services</span></div><p>16 services in five groups; each fee fixed, tiered or quoted, with its rule beside it</p></li><li><div class="node page"><span>Tax return</span></div><p>One service, three tiers, price before ordering</p></li><li><div class="node page"><span>Order form</span></div><p>Upload states</p></li><li><div class="node page"><span>Check and pay</span></div><p>Failed payment</p></li><li><div class="node page"><span>Order status</span></div><p>Correction, fee change, quote, permission, delivered</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Find a lawyer</span></div><ul><li><div class="node page"><span>Lawyer results</span></div><p>Empty state</p></li><li><div class="node page"><span>Lawyer profile</span></div><p>What the seal means</p></li><li><div class="node page"><span>Book</span></div><p>Time taken, failed, being checked, booked</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>How it works</span></div><ul><li><div class="node page"><span>How it works and fees</span></div><p>Payment, refunds including fee changes, privacy, seal, terms</p></li><li><div class="node page"><span>Call-back</span></div><p>Help, cancel, complaint</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>For professionals</span></div><ul><li><div class="node page"><span>For professionals</span></div><p>What is asked</p></li><li><div class="node page"><span>Professional dashboard</span></div><p>Requests, band, hours</p></li></ul></div>
+    <div class="iac"><div class="node page head"><span>Account</span></div><ul><li><div class="node page"><span>Sign in</span></div><p>Client and professional tabs</p></li><li><div class="node page"><span>My account</span></div><p>Bookings, orders, dates</p></li></ul></div>
+  </div>
+</div>
+<p class="after">15 pages. Navigation is a plain website bar: Services, Find a lawyer, How it works, For professionals, Sign in.</p>
+  </div>
+</section>
+
+<section class="s white" id="s19" aria-labelledby="h19">
+  <div class="w">
+    <header class="sh"><p class="num">19</p><h2 id="h19">Colour and typography</h2></header>
+    <p class="big">Lawseal is a receipt and a stamp. A light display serif carries the headings and the price; a plain grotesque carries everything you read or fill in.</p>
+<ul class="swatches">
+  <li style="background:#0E1319;color:#fff"><strong>Ink</strong><span>#0E1319</span><p>The signature, and the main action on light surfaces.</p></li>
+  <li style="background:#F3F4F1;color:#0E1319"><strong>Paper</strong><span>#F3F4F1</span><p>A cool neutral that reads as a clean form.</p></li>
+  <li style="background:#F2B01E;color:#0E1319"><strong>Saffron</strong><span>#F2B01E</span><p>The stamp. On light it means checked; on ink it marks the one next action.</p></li>
+  <li style="background:#A3262A;color:#fff"><strong>Red</strong><span>#A3262A</span><p>Errors only.</p></li>
+</ul>
+<div class="split types">
+  <dl class="specimen">
+    <div><dt>Fraunces Light, headings, prices and large numbers</dt><dd style="font-family:'Fraunces',serif;font-weight:300;font-size:2.8rem;line-height:1.05">Price shown first.</dd></div>
+    <div><dt>Source Serif 4 SemiBold, the wordmark only</dt><dd style="font-family:'Source Serif 4',serif;font-weight:600;font-size:1.75rem">Lawseal</dd></div>
+    <div><dt>Hanken Grotesk, forms, text and numbers</dt><dd style="font-family:'Hanken Grotesk',sans-serif;font-size:1.25rem">Your answers are kept if you go back. BDT 1,500 · LS-B4107</dd></div>
+    <div><dt>Script fallback: Noto Sans Bengali, only for Bengali text</dt><dd lang="bn" style="font-family:'Noto Sans Bengali',sans-serif;font-size:1.25rem">জমা হয়েছে, রসিদ সংযুক্ত।</dd></div>
+  </dl>
+  <table class="t ratios"><caption>Contrast, computed</caption><tbody>
+    <tr><th scope="row">Primary text on paper</th><td>16.90 : 1</td></tr>
+    <tr><th scope="row">Secondary text on paper</th><td>8.19 : 1</td></tr>
+    <tr><th scope="row">Ink on saffron</th><td>9.77 : 1</td></tr>
+    <tr><th scope="row">White on ink</th><td>18.65 : 1</td></tr>
+    <tr><th scope="row">Red on white</th><td>7.32 : 1</td></tr>
+  </tbody></table>
+</div>
+  </div>
+</section>
+
+<section class="s tint" id="s20" aria-labelledby="h20">
+  <div class="w">
+    <header class="sh"><p class="num">20</p><h2 id="h20">Wireframe</h2><p class="lede">Mid-fidelity wireframes of seven full pages.</p></header>
+    <div class="wall"><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-home.jpg" alt="Wireframe of the full Home page" width="576" height="3360" loading="lazy"><figcaption><strong>Home.</strong> The offer, five services with prices, and how a request becomes a receipt.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-services.jpg" alt="Wireframe of the full Services page" width="576" height="2593" loading="lazy"><figcaption><strong>Services.</strong> Fee, days and whether the fee can change, before any click.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-results.jpg" alt="Wireframe of the full Lawyer results page" width="576" height="1230" loading="lazy"><figcaption><strong>Lawyer results.</strong> Fee and check on every row; nothing ranked.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-book.jpg" alt="Wireframe of the full Book page" width="576" height="851" loading="lazy"><figcaption><strong>Book.</strong> Time, matter and payment, with the total in view.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-preview.jpg" alt="Wireframe of the full Check and pay page" width="576" height="994" loading="lazy"><figcaption><strong>Check and pay.</strong> Read the draft before paying.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-dashboard.jpg" alt="Wireframe of the full Professional dashboard page" width="576" height="755" loading="lazy"><figcaption><strong>Professional dashboard.</strong> Requests lead; band and hours beside them.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/wf-lawyer.jpg" alt="Wireframe of the full Lawyer profile page" width="576" height="902" loading="lazy"><figcaption><strong>Lawyer profile.</strong> The total sits beside the book action.</figcaption></figure></div></div>
+  </div>
+</section>
+
+<section class="s white" id="s21" aria-labelledby="h21">
+  <div class="w">
+    <header class="sh"><p class="num">21</p><h2 id="h21">UI design</h2><p class="lede">The same seven pages, designed. Seven of 15.</p></header>
+    
+<div class="wall"><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-home.jpg" alt="Design of the full Home page" width="576" height="3360" loading="lazy"><figcaption><strong>Home.</strong> The offer, five services with prices, and how a request becomes a receipt.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-services.jpg" alt="Design of the full Services page" width="576" height="2593" loading="lazy"><figcaption><strong>Services.</strong> Fee, days and whether the fee can change, before any click.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-results.jpg" alt="Design of the full Lawyer results page" width="576" height="1230" loading="lazy"><figcaption><strong>Lawyer results.</strong> Fee and check on every row; nothing ranked.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-book.jpg" alt="Design of the full Book page" width="576" height="851" loading="lazy"><figcaption><strong>Book.</strong> Time, matter and payment, with the total in view.</figcaption></figure></div><div><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-preview.jpg" alt="Design of the full Check and pay page" width="576" height="994" loading="lazy"><figcaption><strong>Check and pay.</strong> Read the draft before paying.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-dashboard.jpg" alt="Design of the full Professional dashboard page" width="576" height="755" loading="lazy"><figcaption><strong>Professional dashboard.</strong> Requests lead; band and hours beside them.</figcaption></figure><figure class="site"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="shots/full-lawyer.jpg" alt="Design of the full Lawyer profile page" width="576" height="902" loading="lazy"><figcaption><strong>Lawyer profile.</strong> The total sits beside the book action.</figcaption></figure></div></div>
+<h3 class="sub">Mockups</h3>
+<div class="stage st-deep"><figure class="mac"><img src="shots/macbook-dashboard.webp" alt="The professional dashboard in a browser on a MacBook" width="1960" height="1152"><figcaption>The professional dashboard, at the desk.</figcaption></figure></div>
+<div class="stage st-tint"><div class="phones"><figure><img src="shots/iphone-home.webp" alt="Home on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Home</figcaption></figure><figure><img src="shots/iphone-results.webp" alt="Lawyer results on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Lawyer results</figcaption></figure><figure><img src="shots/iphone-lawyer.webp" alt="Lawyer profile on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Lawyer profile</figcaption></figure><figure><img src="shots/iphone-book.webp" alt="Book on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Book</figcaption></figure><figure><img src="shots/iphone-services.webp" alt="Services on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Services</figcaption></figure><figure><img src="shots/iphone-preview.webp" alt="Check and pay on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Check and pay</figcaption></figure><figure><img src="shots/iphone-dashboard.webp" alt="Dashboard on an iPhone 18 Pro" width="1119" height="2252" loading="lazy"><figcaption>Dashboard</figcaption></figure></div></div>
+  </div>
+</section>
+</main>
+<footer class="night thanks" aria-labelledby="thanks">
+  <div class="w">
+    <h2 id="thanks">Thank you</h2>
+    <p>Lawseal · UI/UX case study by Ahasanul Karim Khan</p>
+    <p><a style="color:inherit" href="site/index.html">Open the working website</a></p>
+  </div>
+</footer>
+</body>
+</html>

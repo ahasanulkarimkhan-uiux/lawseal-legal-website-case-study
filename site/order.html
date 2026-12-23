@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a service | Lawseal</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="documents">
+<header id="hdr"></header>
+<main id="main">
+
+<section class="page-hero compact">
+  <div class="wrap">
+    <a class="crumb" href="services.html">Back to all services</a>
+    <h1 id="title">Start a service</h1>
+    <ol class="stepper" id="steps" aria-label="Order steps"></ol>
+  </div>
+</section>
+
+<div class="wrap pad">
+  <div class="layout">
+    <form id="form" novalidate class="panel">
+      <h2 id="form-title">Your answers</h2>
+      <p class="alert" id="warn" hidden></p>
+      <p class="small">All fields are needed unless marked optional. They stay filled if you go back.</p>
+      <h3 class="sub-h">About you</h3>
+      <div class="two-up">
+        <div class="field"><label for="name">Your full name</label><input class="input" id="name" autocomplete="name"></div>
+        <div class="field"><label for="phone">Mobile number</label><input class="input" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      </div>
+      <h3 class="sub-h">What we need to prepare it</h3>
+      <div class="group" id="fields"></div>
+      <div class="actions-row">
+        <button class="btn btn-primary" type="submit" id="next">Preview the draft</button>
+        <span class="small" id="next-note">You pay only after reading it.</span>
+      </div>
+    </form>
+    <aside class="aside" aria-label="Order summary">
+      <section class="ticket" id="slip"></section>
+      <section class="panel price-box" id="price-box" aria-labelledby="price-box-h"></section>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="forms.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+<script>
+  const { D, F, R, params, store, esc, service, option, price, isReview, priceRule, orderRef, extra, days, ticket, validate, setError, isPhone, signedIn } = LS;
+  const $ = id => document.getElementById(id);
+  const d = service(params.get("doc") || store.get("order", {}).doc), f = LAWSEAL_FORMS[d.id];
+  const ref = orderRef(d), draft = d.type === "draft";
+  const saved = store.get("answers." + d.id, {});
+  const tierField = f.fields.find(x => x.options), asked = params.get("tier") || params.get("income");
+  if (tierField && d.options.some(o => o.id === asked)) saved[tierField.id] = asked;
+  const user = signedIn() || {};
+  $("title").textContent = d.name;
+  document.title = "Start: " + d.name + " | Lawseal";
+  $("steps").innerHTML = (draft ? ["Your answers", "Preview and pay", "Lawyer review", "Download"] : ["Your details", "Check and pay", "Expert works", "You approve", "Done"])
+    .map((s, i) => `<li${i ? "" : ' aria-current="step"'}>${s}</li>`).join("");
+  if (!draft) { $("form-title").textContent = "Your details"; $("next").textContent = "Check before paying"; $("next-note").textContent = D.copy.secrets; }
+
+  const control = x => {
+    const id = "f-" + x.id;
+    if (x.options) return `<select class="select" id="${id}">${d.options.map(o => `<option value="${o.id}">${o.name}, ${o.review ? "review fee " : ""}${LS.F.bdt(o.price)}</option>`).join("")}</select>`;
+    if (x.choices) return `<select class="select" id="${id}">${x.choices.map(c => `<option>${c}</option>`).join("")}</select>`;
+    if (x.area) return `<textarea class="textarea" id="${id}" maxlength="800"></textarea>`;
+    if (x.type === "file") return `<input class="input" id="${id}" type="file" multiple accept=".jpg,.jpeg,.png,.pdf" aria-describedby="${id}-hint"><span class="hint" id="${id}-hint">Up to 5 files, 10 MB each: JPG, PNG or PDF. You can also send them later.</span><ul class="files" aria-live="polite"></ul>`;
+    return `<input class="input" id="${id}" type="${x.type || "text"}"${x.numeric ? ' inputmode="numeric"' : ""} maxlength="120">`;
+  };
+  $("fields").innerHTML = f.fields.map(x => `<div class="field"><label for="f-${x.id}">${esc(x.label)}${x.required ? "" : " (optional)"}</label>${control(x)}${x.hint ? `<span class="hint">${x.hint}</span>` : ""}</div>`).join("");
+  if (f.warn) { $("warn").hidden = false; $("warn").textContent = f.warn; }
+  $("name").value = saved.name || user.name || "";
+  $("phone").value = saved.phone || user.phone || "";
+  f.fields.forEach(x => { if (x.type !== "file") $("f-" + x.id).value = saved[x.id] || (x.options ? d.options[0].id : x.choices ? x.choices[0] : ""); });
+
+  /* Files: each one shows its own state. A file name starting with "x" fails once, to show the retry. */
+  const MAX = 5, LIMIT = 10 * 1024 * 1024;
+  const uploads = {};
+  const size = n => !n ? "" : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  const states = { sending: "Uploading…", added: "Added", big: "Over 10 MB. Remove it and send a smaller copy.", type: "Not a JPG, PNG or PDF. Remove it.", many: "More than 5 files. Remove it.", failed: "Did not upload. Check your connection." };
+  const drawFiles = id => {
+    $("f-" + id).closest(".field").querySelector(".files").innerHTML = uploads[id].map((u, i) => `<li class="${u.state}"><span><strong>${esc(u.name)}</strong> <span class="small">${size(u.size)}</span><span class="state">${states[u.state]}</span></span><span class="actions-row">${u.state === "failed" ? `<button type="button" class="btn btn-secondary" data-retry="${i}" aria-label="Try again: ${esc(u.name)}">Try again</button>` : ""}<button type="button" class="btn btn-quiet" data-remove="${i}" aria-label="Remove ${esc(u.name)}">Remove</button></span></li>`).join("");
+  };
+  const send = (id, u, retried) => {
+    u.state = "sending";
+    setTimeout(() => { u.state = !retried && /^x/i.test(u.name) ? "failed" : "added"; drawFiles(id); store.set("answers." + d.id, answers()); }, 700);
+  };
+  f.fields.filter(x => x.type === "file").forEach(x => {
+    const input = $("f-" + x.id), field = input.closest(".field");
+    uploads[x.id] = (saved[x.id] || "").split(", ").filter(Boolean).map(name => ({ name, size: 0, state: "added" }));
+    if (params.get("state") === "upload") uploads[x.id] = [{ name: "salary-certificate.pdf", size: 420000, state: "added" }, { name: "bank-statement.pdf", size: 14600000, state: "big" }, { name: "tax-paid.jpg", size: 2300000, state: "failed" }];
+    drawFiles(x.id);
+    input.addEventListener("change", () => {
+      [...input.files].forEach(file => {
+        const u = { name: file.name, size: file.size };
+        const kept = uploads[x.id].filter(k => k.state === "added" || k.state === "sending" || k.state === "failed").length;
+        uploads[x.id].push(u);
+        if (!/\.(jpe?g|png|pdf)$/i.test(file.name)) u.state = "type";
+        else if (file.size > LIMIT) u.state = "big";
+        else if (kept >= MAX) u.state = "many";
+        else send(x.id, u);
+      });
+      input.value = "";
+      drawFiles(x.id);
+    });
+    field.addEventListener("click", e => {
+      const b = e.target.closest("[data-remove], [data-retry]"); if (!b) return;
+      const i = Number(b.dataset.remove ?? b.dataset.retry);
+      if (b.dataset.retry !== undefined) send(x.id, uploads[x.id][i], true);
+      else uploads[x.id].splice(i, 1);
+      drawFiles(x.id);
+      store.set("answers." + d.id, answers());
+      input.focus();
+    });
+  });
+
+  const answers = () => {
+    const a = { name: $("name").value.trim(), phone: $("phone").value.trim() };
+    f.fields.forEach(x => {
+      const el = $("f-" + x.id);
+      a[x.id] = x.type === "file" ? (uploads[x.id] || []).filter(u => u.state === "added").map(u => u.name).join(", ") : el.value.trim();
+    });
+    return a;
+  };
+  const slip = () => {
+    const a = answers(), o = option(d, a), review = isReview(d, a);
+    ticket($("slip"), { ref, total: price(d, a), rows: [["Service", d.name], ...(o ? [[review ? "Route" : "Your choice", o.name]] : []), ["Done by", d.by], review ? ["You pay now", "The review fee. A written quote follows within " + R.quoteHours + " hours"] : [draft ? "Ready in" : "Our work takes", days(o && o.days || d.days)], ["Paid separately", extra(d)], ...(d.id === "succession" && /^[\d,]+$/.test(a.amount || "") ? [["Court fee on " + F.bdt(+a.amount.replace(/,/g, "")), F.bdt(LS.courtFee(+a.amount.replace(/,/g, ""))) + ", to the court"]] : [])], note: "Have ready: " + f.need });
+    /* What can change the price, next to the price itself */
+    $("price-box").innerHTML = `<h2 id="price-box-h">What can change the price</h2><p>${review && d.pricing !== "review" ? "A lawyer reads your papers for " + F.bdt(R.reviewFee) + " and sends a written quote within " + R.quoteHours + " hours. If you go ahead within " + R.quoteDays + " days, the " + F.bdt(R.reviewFee) + " comes off the fee." : priceRule(d)}</p>${d.pricing === "fixed" ? "" : `<p>Once a fee is agreed, a change of up to ${R.absorb}% is ours to absorb. Anything more, we ask first.</p>`}<p class="small"><a class="link" href="how-it-works.html#refunds">Refund rules</a></p>`;
+  };
+  slip();
+  $("form").addEventListener("input", () => { store.set("answers." + d.id, answers()); slip(); });
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const ok = validate([
+      [$("name"), v => v.length > 1, "Enter your full name."],
+      [$("phone"), isPhone, "Enter an 11-digit mobile number."],
+      ...f.fields.filter(x => x.type !== "file").map(x => [
+        $("f-" + x.id),
+        v => !x.required && !v ? true : x.numeric ? /^[\d,]+$/.test(v) : (!x.required || v.length > 0),
+        x.numeric ? "Enter digits only." : "This is needed."
+      ])
+    ]);
+    if (!ok) return;
+    const stuck = f.fields.find(x => x.type === "file" && uploads[x.id].some(u => u.state !== "added"));
+    if (stuck) {
+      setError($("f-" + stuck.id), uploads[stuck.id].some(u => u.state === "sending") ? "Wait for the upload to finish." : "Remove or retry the marked files first.");
+      $("f-" + stuck.id).focus();
+      return;
+    }
+    store.set("answers." + d.id, answers());
+    store.set("order", { doc: d.id, ref });
+    const next = "preview.html?doc=" + d.id;
+    location.href = signedIn() ? next : "sign-in.html?return=" + encodeURIComponent(next);
+  });
+</script>
+</body>
+</html>

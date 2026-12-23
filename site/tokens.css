@@ -1,0 +1,90 @@
+/* Lawseal design tokens. Source of truth: ../tokens.md */
+:root {
+  /* Colour: ink, paper, one accent (saffron seal, only for what is checked), one danger. Named by purpose. */
+  --color-background: #F3F4F1;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #E7E9E4;
+  --color-border: #D8DBD4;
+  --color-border-strong: #727A80;
+  --color-text-primary: #0E1319;
+  --color-text-secondary: #404A53;
+  --color-text-muted: #55606A;
+  --color-action: #0E1319;
+  --color-action-hover: #27313B;
+  --color-on-action: #FFFFFF;
+  --color-seal: #F2B01E;
+  --color-seal-tint: #FBEBC0;
+  --color-on-seal: #0E1319;
+  --color-danger: #A3262A;
+  --color-danger-tint: #F8E7E6;
+  --color-notice-tint: #E9ECE6;
+  --color-focus: #0E1319;
+  --color-ink: #0E1319;
+  --color-ink-raised: #161D25;
+  --color-on-ink: #F2F4F6;
+  --color-on-ink-muted: #B4BEC8;
+  --color-ink-border: #2B3641;
+  --color-ink-outline: #6B7886;
+  --color-ink-selected: #1D2630;
+  --color-seal-hover: #FFC43D;
+  --color-danger-on-ink: #FFD3D3;
+
+  /* Paper: the receipt and document sheets, always light */
+  --color-white: #FFFFFF;
+  --color-paper: #FBFBF8;
+  --color-paper-foot: #F2F3EE;
+  --color-paper-text: #2A323B;
+  --color-paper-rule: #B5BCB4;
+
+  /* Typography: Fraunces for headings and large numbers (--font-display, below), Hanken Grotesk for everything else; Source Serif 4 only for the wordmark; Noto Sans Bengali is the script fallback. */
+  --font-body: "Hanken Grotesk", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.9375rem;
+  --text-3xl: 2.4375rem;
+  --text-4xl: 3.5rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* Spacing: 4px base, named by feel. */
+  --spacing-hair: 4px;
+  --spacing-tight: 8px;
+  --spacing-snug: 12px;
+  --spacing-comfortable: 16px;
+  --spacing-roomy: 24px;
+  --spacing-spacious: 32px;
+  --spacing-section: 48px;
+  --spacing-chapter: 64px;
+
+  /* Radius: 12px for cards and inputs, 20px only for photo frames, full for pills. */
+  --radius-small: 4px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --radius-full: 999px;
+
+  /* Motion: transform and opacity only; 320ms ceiling for a budget Android on patchy 4G. */
+  --duration-fast: 120ms;
+  --duration-default: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Display type, layout rhythm (added 2026-12-13, minimal rollout) */
+  --font-display: "Fraunces", "Noto Sans Bengali", Georgia, serif;
+  --gutter: 24px;
+  --section: clamp(96px, 13vw, 184px);
+  --size-hero: clamp(3rem, 7.2vw, 6.75rem);
+  --size-title: clamp(2.25rem, 4.8vw, 4.25rem);
+  --size-row: clamp(1.875rem, 3.8vw, 3.25rem);
+  --size-lead: clamp(1.1875rem, 1.6vw, 1.5rem);
+  --header-h: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-default: 0ms; --duration-slow: 0ms; }
+}
